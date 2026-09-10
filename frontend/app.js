@@ -1,4 +1,6 @@
-const API_BASE = window.AAG_API_BASE || "http://127.0.0.1:8000";
+const API_BASE = window.AAG_API_BASE ?? (window.location.port === "5500"
+  ? `${window.location.protocol}//${window.location.hostname}:8000`
+  : window.location.origin);
 
 const COLORS = {
   arg:       { bg: "#e3ab5c", border: "#a9824c", font: "#1d1204" },

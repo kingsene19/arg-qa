@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
@@ -287,3 +288,11 @@ def active_bundle(debate_id: str):
     }, "statements": [{"id": key, "subject": node["subject"], "predicate": node["predicate"],
                         "object": node["object"], "derivedFrom": node["derived_from"]}
                        for key, node in graph.g.nodes(data=True) if node.get("layer") == "triple"]}
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
+app.mount("/", StaticFiles(directory=Path(__file__).resolve().parent.parent / "frontend", html=True), name="frontend")

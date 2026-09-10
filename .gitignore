@@ -1,6 +1,5 @@
 .env
 .env.*
-!.env.example
 
 __pycache__/
 *.py[cod]
@@ -17,3 +16,8 @@ output/
 node_modules/
 
 demo_paper/
+
+.dockerignore
+docker*
+*.yaml
+*.runtime.txt

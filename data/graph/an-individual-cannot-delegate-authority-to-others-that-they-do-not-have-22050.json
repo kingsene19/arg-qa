@@ -1,0 +1,111 @@
+{
+  "debate_name": "an-individual-cannot-delegate-authority-to-others-that-they-do-not-have-22050",
+  "texts": {
+    "arg1": "You cannot give someone authority you don’t have yourself.",
+    "arg2": "A baby as an individual does not have authority to change a diaper, but it relies on delegation of that authority to others.",
+    "arg3": "Babies may change diapers, but they cannot. If a baby could, they would be authorized to change diapers. In large families, small children often care for other small children in every way they can.",
+    "arg4": "Authority  is the right to act in a specified way as long as the behavior is universally preferable.",
+    "arg5": "Authority can also mean acting in a specified way as long as the behavior is preferred by the majority.",
+    "arg6": "The majority  has multiple conflicting meanings. Simply, a majority is \"the greater number\" (1) but in voting the majority is taken from subsets of subsets of people. What is preferred by the voting majority is not what is preferred by the majority of people. Often the majority chose not to take a position on the issue - but this preference is ignored.",
+    "arg7": "Since an individual may prepare a meal, they may also delegate this authority to an individual who may then prepare a meal for them.",
+    "arg8": "There are many cases where authority hasn't shown a universally preferable behavior.",
+    "arg9": "Dictatorships  are an example of forced authority.",
+    "arg10": "Dictatorships concentrate power in one leader or group, acquired via coups or force, not elections. Maintained by repression, violence, and sham consent (e.g., rigged votes). This is forced authority because true consent requires voluntary choice; coercion violates it. Examples: Hitler's Germany used Gestapo terror; Stalin's USSR purged dissent. Preferable authority stems from agreement, as force breeds resistance and injustice.",
+    "arg11": "Since an individual may not murder another person, they may not delegate this authority to an individual who may then murder a person on their behalf.",
+    "arg12": "It is common for societies to discourage \"murder for hire\" arrangements.",
+    "arg13": "Power  means Authority that is given or delegated to a person or body. (Definition 2.2 in link)",
+    "arg14": "\"That to secure these rights, Governments are instituted among Men, deriving their just powers from the consent of the governed\"  (SOURCE: United States Declaration of Independence)",
+    "arg15": "An individual cannot exercise authority on behalf of other individuals or groups that they did not already have themselves.",
+    "arg16": "Two individuals without authority to murder people may not delegate such authority to a third person. The third person still has no authority to murder.",
+    "arg17": "If we represent the authority each individual has as a number between 0 and 10, then each individual has 0 authority to murder. The addition property of zero states that a number does not change when 0 is added to it. Therefore if individuals do not have authority to do something, the amount of authority does not increase based on the size of the group.",
+    "arg18": "If an individual has a monopoly on violent force, they may murder someone without fear of repercussions from the larger group of individuals within society. While they do not, as an individual, have authority to murder - they do effectively since none of the individuals in society are willing to stop them."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg4",
+      "Support"
+    ],
+    [
+      "arg4",
+      "arg5",
+      "Attack"
+    ],
+    [
+      "arg5",
+      "arg6",
+      "Attack"
+    ],
+    [
+      "arg4",
+      "arg7",
+      "Support"
+    ],
+    [
+      "arg4",
+      "arg8",
+      "Attack"
+    ],
+    [
+      "arg8",
+      "arg9",
+      "Support"
+    ],
+    [
+      "arg9",
+      "arg10",
+      "Support"
+    ],
+    [
+      "arg4",
+      "arg11",
+      "Support"
+    ],
+    [
+      "arg11",
+      "arg12",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg13",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg14",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg15",
+      "Support"
+    ],
+    [
+      "arg15",
+      "arg16",
+      "Support"
+    ],
+    [
+      "arg16",
+      "arg17",
+      "Support"
+    ],
+    [
+      "arg16",
+      "arg18",
+      "Attack"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

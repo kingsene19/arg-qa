@@ -1,0 +1,242 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "people",
+      "predicate": "have_a_right_to",
+      "object": "remain anonymous",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "anonymity",
+      "predicate": "allows_people_to",
+      "object": "express themselves without fear of repercussions",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "anonymity",
+      "predicate": "allows_stigmatized_groups_to",
+      "object": "have dialogue and form online networks free from persecution",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt4",
+      "subject": "anonymity",
+      "predicate": "is_useful_in_conservative_regions_for",
+      "object": "LGBTQ+ community to create online safe spaces",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt5",
+      "subject": "anonymous online groups",
+      "predicate": "have_provided_shelter_to",
+      "object": "LGBTQ+ community members such as in India",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt6",
+      "subject": "freedom_of_speech_protection_enforced_by_law",
+      "predicate": "should_be_sufficient_to_prevent",
+      "object": "citizens fearing repercussions",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt7",
+      "subject": "anonymity",
+      "predicate": "is_particularly_valuable_for",
+      "object": "civil servants and others excluded from public debate",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt8",
+      "subject": "anonymity",
+      "predicate": "may_enable",
+      "object": "far uglier expressions than people would make if identified",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt9",
+      "subject": "cyber-bullying",
+      "predicate": "is_easier_when",
+      "object": "perpetrators can act anonymously",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt10",
+      "subject": "right to remain anonymous",
+      "predicate": "creates_a_loophole_protecting",
+      "object": "harassers and spammers from consequences",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt11",
+      "subject": "complete anonymity",
+      "predicate": "might_lead_to",
+      "object": "anarchy",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt12",
+      "subject": "unregulated internet",
+      "predicate": "is_increasing",
+      "object": "fascism and hate speech online",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt13",
+      "subject": "universal right to anonymity",
+      "predicate": "would_go_against",
+      "object": "the premise of most justice systems",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt14",
+      "subject": "growing integration of offline and online",
+      "predicate": "necessitates",
+      "object": "internet laws analogical to public space rules",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt15",
+      "subject": "commenters",
+      "predicate": "use_anonymity_to_utter",
+      "object": "vulgar, false, and damaging comments they would not make identified",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt16",
+      "subject": "defamation victims",
+      "predicate": "can_identify_anonymous_defendants_via",
+      "object": "subpoenas to ISPs",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt17",
+      "subject": "anonymity",
+      "predicate": "protects_dissenters_from",
+      "object": "persecution",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt18",
+      "subject": "anonymity",
+      "predicate": "is_a_collective_issue",
+      "object": "as its absence makes civil disobedience harder",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt19",
+      "subject": "without anonymity",
+      "predicate": "activists and dissidents",
+      "object": "may be easily targeted by governments",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt20",
+      "subject": "civil disobedience",
+      "predicate": "can",
+      "object": "save lives and counter extreme oppression",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt21",
+      "subject": "Federalist Papers",
+      "predicate": "were_published",
+      "object": "anonymously",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt22",
+      "subject": "100% security against governments",
+      "predicate": "is_impossible_to_reach",
+      "object": "online or offline",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt23",
+      "subject": "repressive governments",
+      "predicate": "react_to_internet_influence_by",
+      "object": "trying to control it",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt24",
+      "subject": "anonymity",
+      "predicate": "is_needed_to_protect_people_from",
+      "object": "aggressive government measures",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt25",
+      "subject": "Pakistani government",
+      "predicate": "is_increasingly_clamping_down_on",
+      "object": "internet dissent at expense of fundamental rights",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt26",
+      "subject": "China",
+      "predicate": "is_the_worst_abuser_of",
+      "object": "internet freedom according to Freedom of the Net 2018",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt27",
+      "subject": "China",
+      "predicate": "has_been_accused_of_expanding_its_model_by",
+      "object": "training foreign officials and offering surveillance technology",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt28",
+      "subject": "security",
+      "predicate": "is_more_important_than",
+      "object": "individual right to anonymity",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt29",
+      "subject": "right to life",
+      "predicate": "is_always_more_important_than",
+      "object": "right to secrecy",
+      "derivedFrom": "arg28"
+    },
+    {
+      "id": "stmt30",
+      "subject": "cyber bullies protected by anonymity",
+      "predicate": "put_bullying_victims_in",
+      "object": "harm's way",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt31",
+      "subject": "victims' security",
+      "predicate": "is_more_important_than",
+      "object": "bullies' right to anonymity",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt32",
+      "subject": "preventing cyber-bullying",
+      "predicate": "requires_governments_to_implement",
+      "object": "stronger online control systems",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt33",
+      "subject": "anonymity",
+      "predicate": "directly_threatens_security_by",
+      "object": "making it hard to trace online threats",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt34",
+      "subject": "online black markets",
+      "predicate": "function_because",
+      "object": "buyers and sellers can remain anonymous",
+      "derivedFrom": "arg32"
+    }
+  ]
+}

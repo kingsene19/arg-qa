@@ -1,0 +1,403 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "businesses",
+      "predicate": "should_use",
+      "object": "structured pay scale rather than salary negotiation",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "paying same amount regardless of seniority",
+      "predicate": "may_disincentivise",
+      "object": "more experienced colleagues",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "seniority",
+      "predicate": "can_be_one_of",
+      "object": "the measures of a pay scale",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt4",
+      "subject": "US Federal Government and Military",
+      "predicate": "both_use",
+      "object": "seniority-based public pay scales",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt5",
+      "subject": "Korea",
+      "predicate": "has_a_prevalent",
+      "object": "seniority-based wage system",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt6",
+      "subject": "fewer companies",
+      "predicate": "use_seniority_wage_system_than_before",
+      "object": "indicating market forces don't favor it",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt7",
+      "subject": "paying same despite workplace longevity",
+      "predicate": "is_a_thankless_approach_to",
+      "object": "loyal employees",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt8",
+      "subject": "disregarding seniority",
+      "predicate": "is_a_breeding_ground_for",
+      "object": "resentment among oldest employees",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt9",
+      "subject": "treating all employees equally",
+      "predicate": "could_bring",
+      "object": "increased harmony to the workplace",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt10",
+      "subject": "no hierarchy in pay",
+      "predicate": "is_conducive_for",
+      "object": "a friendly in-sync team on equal footing",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt11",
+      "subject": "healthy competition",
+      "predicate": "is_beneficial_for",
+      "object": "the workplace keeping employees working harder",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt12",
+      "subject": "age and experience",
+      "predicate": "can_be_used_against_people_in",
+      "object": "deprecating negative ways in the workplace",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt13",
+      "subject": "paying same for same job regardless of seniority age or gender",
+      "predicate": "is",
+      "object": "more fair",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt14",
+      "subject": "equal pay regardless of seniority",
+      "predicate": "is_arguably_less_fair_to",
+      "object": "those who worked harder and longer",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt15",
+      "subject": "compensation based on merit",
+      "predicate": "is_fairer_than",
+      "object": "equal pay regardless of work ethic",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt16",
+      "subject": "those with more study and experience",
+      "predicate": "deserve_salary_reflecting",
+      "object": "their hard work",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt17",
+      "subject": "without reward",
+      "predicate": "there_is_no_incentive_to",
+      "object": "study or self-develop",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt18",
+      "subject": "if two workers produce the same contribution",
+      "predicate": "they_should_be_paid",
+      "object": "the same regardless of credentials",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt19",
+      "subject": "same salary should be given_regardless_of",
+      "predicate": "is_a",
+      "object": "sex or age as these do not affect job ability",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt20",
+      "subject": "men and women not paid equally for same job",
+      "predicate": "is_considered",
+      "object": "sexist",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt21",
+      "subject": "unequal gender pay",
+      "predicate": "is_due_to",
+      "object": "pre-existing gender bias in pay",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt22",
+      "subject": "defined salary structure",
+      "predicate": "means_employees",
+      "object": "know what to expect",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt23",
+      "subject": "even with a defined salary structure",
+      "predicate": "there_is_no_100%_guarantee",
+      "object": "everyone is paid the same due to loopholes",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt24",
+      "subject": "defined salary structure",
+      "predicate": "offers",
+      "object": "stability and comfort knowing income expectations",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt25",
+      "subject": "structured pay reduces comparisons",
+      "predicate": "leading_to_less",
+      "object": "jealousy among employees",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt26",
+      "subject": "structured pay",
+      "predicate": "means_employees_do_not_wonder",
+      "object": "if others make more",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt27",
+      "subject": "structured pay",
+      "predicate": "makes_it_easier_for_companies_to",
+      "object": "structure outgoings and budget for future",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt28",
+      "subject": "fixed salaries",
+      "predicate": "help",
+      "object": "forecasting budgets and planning",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt29",
+      "subject": "companies",
+      "predicate": "generally_have_leeway_for",
+      "object": "budgets and anticipate fluctuations",
+      "derivedFrom": "arg28"
+    },
+    {
+      "id": "stmt30",
+      "subject": "fixed salaries",
+      "predicate": "save_companies_money_and_time_by",
+      "object": "avoiding pay fluctuations and negotiations",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt31",
+      "subject": "non-negotiable salary",
+      "predicate": "means_unsatisfied_employees",
+      "object": "either stay unsatisfied or leave",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt32",
+      "subject": "long-serving employees",
+      "predicate": "may_leave_if",
+      "object": "structured salary gives no room for pay rise",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt33",
+      "subject": "structured pay",
+      "predicate": "fits_culture_of",
+      "object": "modern private business practice",
+      "derivedFrom": "arg32"
+    },
+    {
+      "id": "stmt34",
+      "subject": "in some organisations like government service",
+      "predicate": "pay_rise_negotiation",
+      "object": "is not permitted in many territories",
+      "derivedFrom": "arg33"
+    },
+    {
+      "id": "stmt35",
+      "subject": "job stability and income security",
+      "predicate": "is_a_key_factor_in",
+      "object": "employees staying in their job",
+      "derivedFrom": "arg34"
+    },
+    {
+      "id": "stmt36",
+      "subject": "fixed salaries",
+      "predicate": "save_companies_time_by",
+      "object": "reducing need to hire and retrain employees",
+      "derivedFrom": "arg35"
+    },
+    {
+      "id": "stmt37",
+      "subject": "full transparency over pay",
+      "predicate": "can_help_build",
+      "object": "trust in the workplace",
+      "derivedFrom": "arg36"
+    },
+    {
+      "id": "stmt38",
+      "subject": "pay transparency builds trust only if",
+      "predicate": "everyone_doing_the_same_job_is_paid",
+      "object": "the same salary",
+      "derivedFrom": "arg37"
+    },
+    {
+      "id": "stmt39",
+      "subject": "knowing salary and conditions before accepting job",
+      "predicate": "allows",
+      "object": "clear mutual understanding with no confusion",
+      "derivedFrom": "arg38"
+    },
+    {
+      "id": "stmt40",
+      "subject": "standardizing a pay scale",
+      "predicate": "is_no_better_for_achieving_transparency_than",
+      "object": "a simple employment contract",
+      "derivedFrom": "arg39"
+    },
+    {
+      "id": "stmt41",
+      "subject": "mutual agreement on fixed salary",
+      "predicate": "means",
+      "object": "no more discussion or questioning about salary",
+      "derivedFrom": "arg40"
+    },
+    {
+      "id": "stmt42",
+      "subject": "negotiating salaries",
+      "predicate": "is_stressful",
+      "object": "so fixed salaries ease work relationships",
+      "derivedFrom": "arg41"
+    },
+    {
+      "id": "stmt43",
+      "subject": "even after negotiation",
+      "predicate": "employees_can_still_wonder_if",
+      "object": "they are compensated fairly",
+      "derivedFrom": "arg42"
+    },
+    {
+      "id": "stmt44",
+      "subject": "non-negotiable salaries",
+      "predicate": "create_disconnection_between",
+      "object": "employer and employee on an important job foundation",
+      "derivedFrom": "arg43"
+    },
+    {
+      "id": "stmt45",
+      "subject": "salary negotiation process",
+      "predicate": "is_beneficial_for",
+      "object": "building trust and demonstrating employee integrity",
+      "derivedFrom": "arg44"
+    },
+    {
+      "id": "stmt46",
+      "subject": "negotiating",
+      "predicate": "is_a_learning_experience_teaching",
+      "object": "both parties the value of communication and cooperation",
+      "derivedFrom": "arg45"
+    },
+    {
+      "id": "stmt47",
+      "subject": "employment contract is between business and individual",
+      "predicate": "and_it_is_unjust_to_deny",
+      "object": "employee ability to negotiate",
+      "derivedFrom": "arg46"
+    },
+    {
+      "id": "stmt48",
+      "subject": "transparent fixed pay",
+      "predicate": "may_put_off",
+      "object": "top talent who consider remuneration inadequate",
+      "derivedFrom": "arg47"
+    },
+    {
+      "id": "stmt49",
+      "subject": "to attract top talent with non-negotiable salary",
+      "predicate": "company_may_need_to_offer",
+      "object": "more than if negotiation were possible",
+      "derivedFrom": "arg48"
+    },
+    {
+      "id": "stmt50",
+      "subject": "top talent",
+      "predicate": "will_not_stay_if",
+      "object": "there is no room for salary upgrade",
+      "derivedFrom": "arg49"
+    },
+    {
+      "id": "stmt51",
+      "subject": "structured pay",
+      "predicate": "may_cause_top_performers_to_leave_for",
+      "object": "more lucrative roles",
+      "derivedFrom": "arg50"
+    },
+    {
+      "id": "stmt52",
+      "subject": "structured pay not being negotiable",
+      "predicate": "does_not_mean",
+      "object": "salary will be low for top performers",
+      "derivedFrom": "arg51"
+    },
+    {
+      "id": "stmt53",
+      "subject": "negotiation-based pay",
+      "predicate": "allows_businesses_to_profit_by",
+      "object": "hiring people for less than budgeted",
+      "derivedFrom": "arg52"
+    },
+    {
+      "id": "stmt54",
+      "subject": "negotiation works both ways",
+      "predicate": "some_employees_may_be_paid",
+      "object": "more than the company originally planned",
+      "derivedFrom": "arg53"
+    },
+    {
+      "id": "stmt55",
+      "subject": "some people",
+      "predicate": "will_naturally_be_disenfranchised_by",
+      "object": "negotiation-based pay",
+      "derivedFrom": "arg54"
+    },
+    {
+      "id": "stmt56",
+      "subject": "disenfranchisement",
+      "predicate": "may_depend_on",
+      "object": "discrimination based on owners' beliefs",
+      "derivedFrom": "arg55"
+    },
+    {
+      "id": "stmt57",
+      "subject": "non-negotiable salaries",
+      "predicate": "are_effective_for",
+      "object": "capping company outgoings given surplus of job seekers",
+      "derivedFrom": "arg56"
+    }
+  ]
+}

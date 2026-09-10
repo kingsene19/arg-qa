@@ -1,0 +1,261 @@
+{
+  "debate_name": "should-adults-watch-anime-36304",
+  "texts": {
+    "arg1": "Adults should not watch anime.",
+    "arg2": "This comes from ignorance: only people who don't watch anime think this way",
+    "arg3": "Many anime, like Vinland Saga , have better writing and plots than most live action moves in the US today.",
+    "arg4": "Anime are cartoons, and cartoons are for children.",
+    "arg5": "Anime do not have upper age limit restrictions.",
+    "arg6": "Not all Western animation is suitable for children either.",
+    "arg7": "Animes are wide: some animes are for children, and some are for more mature audiences.",
+    "arg8": "Many anime are completely inappropriate for children to watch.",
+    "arg9": "Anime, i.e. Japanese animation, includes hentai, i.e. pornographic Japanese animation, which obviously children should not be exposed to.",
+    "arg10": "There is a specific sub-category of anime, hentai , that is pornographic in nature.",
+    "arg11": "Many anime shows and movies have adult themes.",
+    "arg12": "1995's Ghost in the Shell , for example, is one of the most famous anime and discusses philosophical questions like what makes us human.",
+    "arg13": "The violence portrayed in this film makes it unsuitable for children.",
+    "arg14": "Anime features women in sexually suggestive attire.",
+    "arg15": "Many anime are rated R  due to violence, language, and sexual themes.",
+    "arg16": "Seinen  anime, which means 'young man' in Japanese, is targeted towards young adult men and often include adult themes not suitable for young viewers.",
+    "arg17": "Seinen anime is targeted towards young men, ages 18 to 40 .",
+    "arg18": "Anime shows like 'Beastars ' are animated, but address and portray violence and overt sexuality.",
+    "arg19": "Although children may be drawn to the 'cuteness' of the animal characters of the show, the series itself depicts animals being killed, having sex, and profanity.",
+    "arg20": "Having shows that would appeal to an adult audience does not mean adults should watch them.",
+    "arg21": "Many shows sexualize minors. This may encourage pedophilia.",
+    "arg22": "In response to their popularity, Josei Kosei  (school girl) cafes are opening all over Japan and abroad that showcase underage 'maids' dressed as young schoolgirls and cater to adult men.",
+    "arg23": "South Park  is definitely not well suited to young children.",
+    "arg24": "South Park often touches on topics, like masturbation, sex and menstruation that clearly aren't suitable to kids that haven't been properly introduced to these topics.",
+    "arg25": "Cartoons are not just for children. Adult cartoons exist.",
+    "arg26": "A cartoon is simply a form of illustration. Its content can be tailored to anyone.",
+    "arg27": "Cartoons are meant to be humorous, while many anime portrays darker elements of human life.",
+    "arg28": "Many anime deal with adult subjects like death, coming to terms with ones morals, one's place in society and finding redemption such as Psycho-Pass  and Area 86.",
+    "arg29": "The Anime horror section  is also very popular which would appeal to many adults. Some anime deal with politics as well.",
+    "arg30": "Many anime shows feature school-age children and the challenges they face. It is likely adults would not be interested in this.",
+    "arg31": "That adults would not be interested is empirically falsified whenever an adult watches and enjoys media with school-age protagonists.",
+    "arg32": "Whether people wouldn't want to watch anime is somewhat separate from whether they should; if one is telling an adult who does watch anime that they should not, it is a non-argument.",
+    "arg33": "Schools are a prevalent feature of many anime. So much so that some sites rank the most famous anime school uniforms .",
+    "arg34": "Anime creators are targeting children",
+    "arg35": "You won't grow up if you watch too much anime",
+    "arg36": "Some anime creators target adults rather than children.",
+    "arg37": "In the US, the numbers of adult anime are increasing .",
+    "arg38": "This is a false stereotype.",
+    "arg39": "The differences  in Japanese and Western culture attribute to anime being perceived as something only children should watch.",
+    "arg40": "Some adults enjoy anime. They should, therefore, watch it.",
+    "arg41": "Anime is no different to other forms of entertainment that adults enjoy such as other genres of television.",
+    "arg42": "Sometime adults need some fun too, and watching anime is fun. It's relaxing just from how the animations look; it's cool and fascinating.",
+    "arg43": "Twenty-five percent  of subscribers to Crunchyroll, an online anime streaming service, are over the age of 35. As adults, they can watch whatever they want."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg4",
+      "Support"
+    ],
+    [
+      "arg4",
+      "arg5",
+      "Attack"
+    ],
+    [
+      "arg4",
+      "arg6",
+      "Attack"
+    ],
+    [
+      "arg6",
+      "arg7",
+      "Support"
+    ],
+    [
+      "arg7",
+      "arg8",
+      "Support"
+    ],
+    [
+      "arg8",
+      "arg9",
+      "Support"
+    ],
+    [
+      "arg8",
+      "arg10",
+      "Support"
+    ],
+    [
+      "arg7",
+      "arg11",
+      "Support"
+    ],
+    [
+      "arg11",
+      "arg12",
+      "Support"
+    ],
+    [
+      "arg12",
+      "arg13",
+      "Support"
+    ],
+    [
+      "arg11",
+      "arg14",
+      "Support"
+    ],
+    [
+      "arg11",
+      "arg15",
+      "Support"
+    ],
+    [
+      "arg11",
+      "arg16",
+      "Support"
+    ],
+    [
+      "arg16",
+      "arg17",
+      "Support"
+    ],
+    [
+      "arg11",
+      "arg18",
+      "Support"
+    ],
+    [
+      "arg18",
+      "arg19",
+      "Support"
+    ],
+    [
+      "arg7",
+      "arg20",
+      "Attack"
+    ],
+    [
+      "arg20",
+      "arg21",
+      "Support"
+    ],
+    [
+      "arg21",
+      "arg22",
+      "Support"
+    ],
+    [
+      "arg6",
+      "arg23",
+      "Support"
+    ],
+    [
+      "arg23",
+      "arg24",
+      "Support"
+    ],
+    [
+      "arg4",
+      "arg25",
+      "Attack"
+    ],
+    [
+      "arg4",
+      "arg26",
+      "Attack"
+    ],
+    [
+      "arg4",
+      "arg27",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg28",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg29",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg30",
+      "Support"
+    ],
+    [
+      "arg30",
+      "arg31",
+      "Attack"
+    ],
+    [
+      "arg30",
+      "arg32",
+      "Attack"
+    ],
+    [
+      "arg30",
+      "arg33",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg34",
+      "Support"
+    ],
+    [
+      "arg34",
+      "arg35",
+      "Support"
+    ],
+    [
+      "arg34",
+      "arg36",
+      "Attack"
+    ],
+    [
+      "arg36",
+      "arg37",
+      "Support"
+    ],
+    [
+      "arg34",
+      "arg38",
+      "Attack"
+    ],
+    [
+      "arg38",
+      "arg39",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg40",
+      "Attack"
+    ],
+    [
+      "arg40",
+      "arg41",
+      "Support"
+    ],
+    [
+      "arg40",
+      "arg42",
+      "Support"
+    ],
+    [
+      "arg40",
+      "arg43",
+      "Support"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

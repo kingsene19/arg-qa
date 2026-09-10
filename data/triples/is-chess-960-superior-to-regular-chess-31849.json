@@ -1,0 +1,347 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "Chess 960",
+      "predicate": "is_superior_to",
+      "object": "regular chess",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "Chess 960",
+      "predicate": "allows_for",
+      "object": "more creative play",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "creativity",
+      "predicate": "is_not_exclusive_to",
+      "object": "Chess 960",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt4",
+      "subject": "regular chess",
+      "predicate": "also_allows_for",
+      "object": "creative moves",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt5",
+      "subject": "Chess 960",
+      "predicate": "has_more_moves_available",
+      "object": "allowing more creative combinations",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt6",
+      "subject": "Chess 960",
+      "predicate": "is_not_suited_to",
+      "object": "beginners",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt7",
+      "subject": "Chess 960",
+      "predicate": "may_seem_unwelcoming_to",
+      "object": "budding chess players",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt8",
+      "subject": "opening tricks in traditional chess",
+      "predicate": "can_also_be_unwelcoming_to",
+      "object": "new players",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt9",
+      "subject": "new players",
+      "predicate": "can_quickly_learn",
+      "object": "opening tricks in regular chess",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt10",
+      "subject": "Chess 960",
+      "predicate": "leaves_new_players_in_the_dark_about",
+      "object": "possible plays",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt11",
+      "subject": "Chess 960",
+      "predicate": "is_more_complex_in_strategy_than",
+      "object": "regular chess",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt12",
+      "subject": "greater complexity",
+      "predicate": "may_discourage",
+      "object": "beginners",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt13",
+      "subject": "Chess 960 rules",
+      "predicate": "are",
+      "object": "easy to learn",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt14",
+      "subject": "applying Chess 960 rules",
+      "predicate": "is",
+      "object": "the real challenge",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt15",
+      "subject": "Chess 960 suitability for beginners",
+      "predicate": "depends_heavily_on",
+      "object": "the beginner's game preference",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt16",
+      "subject": "some beginners",
+      "predicate": "may_enjoy",
+      "object": "a challenge",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt17",
+      "subject": "Chess 960",
+      "predicate": "makes_it_challenging_for_players_to",
+      "object": "improve on their mistakes",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt18",
+      "subject": "chances of a player facing the same moves again",
+      "predicate": "are_low_in",
+      "object": "Chess 960",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt19",
+      "subject": "players",
+      "predicate": "would_still_be_able_to_see",
+      "object": "occasional similar positions",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt20",
+      "subject": "there is no way",
+      "predicate": "for_players_to_practice",
+      "object": "Chess 960 as regular chess relies on practice",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt21",
+      "subject": "chess puzzles",
+      "predicate": "would_still_be_useful_for",
+      "object": "practicing pattern recognition",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt22",
+      "subject": "Chess 960",
+      "predicate": "requires_a_skill_set_that_makes",
+      "object": "mistakes obsolete",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt23",
+      "subject": "Chess 960 skill set",
+      "predicate": "makes_it",
+      "object": "superior",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt24",
+      "subject": "Chess 960",
+      "predicate": "allows_for",
+      "object": "more intellectually engaging game",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt25",
+      "subject": "Chess 960 middle game",
+      "predicate": "is_unfamiliar_in_terms_of",
+      "object": "available moves",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt26",
+      "subject": "players",
+      "predicate": "rely_more_on",
+      "object": "intellect than memory in Chess 960",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt27",
+      "subject": "regular chess moves",
+      "predicate": "can_be_memorized",
+      "object": "becoming boring for experienced players",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt28",
+      "subject": "modern regular chess",
+      "predicate": "relies_too_heavily_on",
+      "object": "computer-generated moves players can recognize",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt29",
+      "subject": "appeal of intellectually engaging game",
+      "predicate": "is_subject_to",
+      "object": "personal opinion not a static superiority reason",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt30",
+      "subject": "some players",
+      "predicate": "may_enjoy",
+      "object": "the familiarity of regular chess",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt31",
+      "subject": "some players",
+      "predicate": "may_prefer",
+      "object": "a more relaxed playing experience",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt32",
+      "subject": "what is intellectually engaging",
+      "predicate": "varies_by",
+      "object": "individual perception",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt33",
+      "subject": "playing Chess 960",
+      "predicate": "may_improve",
+      "object": "a player's regular chess skills",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt34",
+      "subject": "Chess 960",
+      "predicate": "gives_players_a_more_randomized_skill_set",
+      "object": "to spot and navigate intricate moves",
+      "derivedFrom": "arg28"
+    },
+    {
+      "id": "stmt35",
+      "subject": "Chess 960's benefit",
+      "predicate": "implies_it_is_good_for",
+      "object": "practice not necessarily superior as a game",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt36",
+      "subject": "playing regular chess consistently",
+      "predicate": "can_also_improve",
+      "object": "a player's skill",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt37",
+      "subject": "Chess 960 is not superior but",
+      "predicate": "equal_to_regular_chess_in",
+      "object": "this regard",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt38",
+      "subject": "Chess 960 is randomized",
+      "predicate": "meaning_opening_theory",
+      "object": "does not exist in it",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt39",
+      "subject": "openings",
+      "predicate": "are_crucial_in",
+      "object": "regular chess",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt40",
+      "subject": "some people",
+      "predicate": "watch_regular_chess_to",
+      "object": "learn openings",
+      "derivedFrom": "arg32"
+    },
+    {
+      "id": "stmt41",
+      "subject": "Chess 960",
+      "predicate": "can_be_used_to_help",
+      "object": "learn opening theory",
+      "derivedFrom": "arg33"
+    },
+    {
+      "id": "stmt42",
+      "subject": "Chess 960",
+      "predicate": "allows_for_new_positions",
+      "object": "very early in the game",
+      "derivedFrom": "arg34"
+    },
+    {
+      "id": "stmt43",
+      "subject": "new early positions",
+      "predicate": "are_more_interesting_than",
+      "object": "previously played ones",
+      "derivedFrom": "arg34"
+    },
+    {
+      "id": "stmt44",
+      "subject": "some Chess 960 positions",
+      "predicate": "give_white_side_an_advantage",
+      "object": "compared to classical chess",
+      "derivedFrom": "arg35"
+    },
+    {
+      "id": "stmt45",
+      "subject": "regular chess",
+      "predicate": "may_improve",
+      "object": "one's memory",
+      "derivedFrom": "arg36"
+    },
+    {
+      "id": "stmt46",
+      "subject": "variations in regular chess moves coupled with practice",
+      "predicate": "offer_chances_to",
+      "object": "memorize key plays",
+      "derivedFrom": "arg37"
+    },
+    {
+      "id": "stmt47",
+      "subject": "playing chess",
+      "predicate": "can_protect_against",
+      "object": "dementia in senior players",
+      "derivedFrom": "arg38"
+    },
+    {
+      "id": "stmt48",
+      "subject": "it is much harder",
+      "predicate": "to_prepare_for",
+      "object": "randomized Chess 960 games",
+      "derivedFrom": "arg39"
+    },
+    {
+      "id": "stmt49",
+      "subject": "difficulty of preparation for Chess 960",
+      "predicate": "is_what_makes_it",
+      "object": "superior to regular chess",
+      "derivedFrom": "arg40"
+    }
+  ]
+}

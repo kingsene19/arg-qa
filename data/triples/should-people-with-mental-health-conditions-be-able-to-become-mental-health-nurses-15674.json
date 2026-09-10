@@ -1,0 +1,242 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "people with mental health conditions",
+      "predicate": "should_be_able_to_become",
+      "object": "mental health nurses",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "allowing mentally ill people to be mental health nurses",
+      "predicate": "is_like",
+      "object": "asking criminals to be prison wardens",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "criminals",
+      "predicate": "are_proven_to_have_broken_laws_unlike",
+      "object": "people with mental illness who just have a different brain",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt4",
+      "subject": "mental health conditions",
+      "predicate": "are_a_natural_part_of",
+      "object": "being human unlike choosing to break laws",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt5",
+      "subject": "forcing someone out of their profession",
+      "predicate": "because_they_develop_a_condition",
+      "object": "is not fair",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt6",
+      "subject": "if condition may compromise vulnerable others",
+      "predicate": "it_is_fair_to",
+      "object": "remove professional from practice",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt7",
+      "subject": "discriminating against people with mental health conditions",
+      "predicate": "is_against",
+      "object": "the law",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt8",
+      "subject": "discriminating against someone who recovered from past mental health struggles",
+      "predicate": "is",
+      "object": "unfair",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt9",
+      "subject": "many mental health conditions",
+      "predicate": "would_not_prevent_someone_from",
+      "object": "doing their job well as a mental health nurse",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt10",
+      "subject": "state of one's mental health",
+      "predicate": "is_difficult_to_judge",
+      "object": "especially by the individual themselves",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt11",
+      "subject": "1 in 4 people",
+      "predicate": "have",
+      "object": "mental health problems",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt12",
+      "subject": "not hiring on this basis",
+      "predicate": "would_lead_to",
+      "object": "greater staffing shortages",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt13",
+      "subject": "capacity to perform a job",
+      "predicate": "should_be_measured_by",
+      "object": "required attributes not diagnosis",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt14",
+      "subject": "people with lived experience of poor mental health",
+      "predicate": "can_be_more_aware_of",
+      "object": "how a patient would like to be supported",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt15",
+      "subject": "empathic relationships",
+      "predicate": "reduce",
+      "object": "stress levels and support recovery",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt16",
+      "subject": "understanding one's own issues",
+      "predicate": "does_not_mean",
+      "object": "being able to help others with different nuanced issues",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt17",
+      "subject": "patients",
+      "predicate": "feel_more_comfortable_talking_to",
+      "object": "nurses who understand their experience",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt18",
+      "subject": "some patients",
+      "predicate": "may_find_it_irritating_when",
+      "object": "nurse over-identifies with their issues",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt19",
+      "subject": "nurses with lived experience",
+      "predicate": "may_share",
+      "object": "additional coping strategies and tips with patients",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt20",
+      "subject": "having a mental health issue",
+      "predicate": "could_make_it_harder_to",
+      "object": "deal with nursing pressure and stress",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt21",
+      "subject": "mental health problems",
+      "predicate": "vary_in_severity",
+      "object": "and not all prevent coping with stress",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt22",
+      "subject": "some mental health conditions like PTSD",
+      "predicate": "can_render_a_person",
+      "object": "terrified and frozen in demanding environments",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt23",
+      "subject": "history of a disorder",
+      "predicate": "does_not_mean",
+      "object": "current disorder as most mental illness can be treated",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt24",
+      "subject": "those with mental illnesses",
+      "predicate": "can_learn",
+      "object": "strategies and coping mechanisms",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt25",
+      "subject": "mental health condition",
+      "predicate": "is_an_incredibly_vague_term",
+      "object": "requiring individual condition assessment not a blanket ban",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt26",
+      "subject": "even within a single diagnosis like depression",
+      "predicate": "symptoms_are_very_heterogeneous",
+      "object": "requiring individual assessment",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt27",
+      "subject": "70 million sick days annually in UK",
+      "predicate": "are_taken_for",
+      "object": "mental health problems",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt28",
+      "subject": "mentally ill nurses off sick more",
+      "predicate": "would_place_additional_pressure_on",
+      "object": "services",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt29",
+      "subject": "mental health problems are not exclusive to",
+      "predicate": "those_formally_diagnosed",
+      "object": "as anyone can experience them",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt30",
+      "subject": "applying this argument consistently",
+      "predicate": "would_result_in",
+      "object": "unemployment of at least 25% of population",
+      "derivedFrom": "arg28"
+    },
+    {
+      "id": "stmt31",
+      "subject": "nurse later admitted to a psychiatric ward where they worked",
+      "predicate": "could_undermine",
+      "object": "therapeutic relationship with patients",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt32",
+      "subject": "nurses",
+      "predicate": "could_be_moved_elsewhere",
+      "object": "if their admission to their own ward were a concern",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt33",
+      "subject": "nurse being treated by familiar professionals or in their own work environment",
+      "predicate": "does_not_protect",
+      "object": "their confidentiality",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt34",
+      "subject": "medical professionals",
+      "predicate": "often_choose_treatment_venues",
+      "object": "different from where they work for this reason",
+      "derivedFrom": "arg32"
+    }
+  ]
+}

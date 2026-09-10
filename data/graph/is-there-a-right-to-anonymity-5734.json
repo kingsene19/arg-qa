@@ -1,0 +1,195 @@
+{
+  "debate_name": "is-there-a-right-to-anonymity-5734",
+  "texts": {
+    "arg1": "People have a right to remain anonymous.",
+    "arg2": "Anonymity allows people to express themselves without fear of repercussions.",
+    "arg3": "Anonymity can allow socially stigmatised groups (e.g. persecuted religions, LGBTQ+ etc.) to have dialogue and form online networks free from persecution.",
+    "arg4": "Particularly in more conservation regions, anonymity is useful to members of the LGBTQ+ community to create online safe spaces without the fear of anyone finding out.",
+    "arg5": "Anonymous online groups  have provided shelter to many members of the LGBTQ+ community such as in India.",
+    "arg6": "The protection of people's right to freedom of speech  is enforced by the law, which should be enough to prevent any citizen from being afraid of any repercussions.",
+    "arg7": "Anonymity is particularly valuable  for people who might otherwise be unable to join the debate, such as civil servants.",
+    "arg8": "People may use the anonymity  to engage in far uglier expressions than they would if their identity was known.",
+    "arg9": "Cyber-bullying  is easier if people can do it anonymously.",
+    "arg10": "A right to remain anonymous creates a loophole in the justice system that protects harassers, spammers, etc. from consequences.",
+    "arg11": "Complete anonymity might lead to anarchy.",
+    "arg12": "Letting the Internet completely unregulated is increasing fascism and hate speech online.",
+    "arg13": "A universal right to anonymity would go against the very premise on which most of our justice systems operate.",
+    "arg14": "With the ever-growing level of integration of the offline with the online it is necessary to create and enforce internet laws/rules analogical to those which provide us safety on the other side of the screen. This includes limiting the right to conceal one's identity in public spaces.",
+    "arg15": "Commenters use the veil of anonymity to utter vulgar, false, and damaging comments that they likely would never write if their names were attached.",
+    "arg16": "Defamation victims have the option to file lawsuits to mitigate the harm to their reputations. They can identify the defendant by issuing a subpoena  to the defendant’s Internet Service Provider, seeking the defendant’s name and address.",
+    "arg17": "Anonymity protects dissenters from persecution.",
+    "arg18": "Anonymity is not just an individual issue, but a collective problem. When people do not have the possibility to be anonymous, civil disobedience becomes more difficult.",
+    "arg19": "Without anonymity, activists and dissents might easily become targeted by the government.",
+    "arg20": "Civil disobedience  can often save lives or at least counter extreme oppression.",
+    "arg21": "The Federalists papers  were published anonymously.",
+    "arg22": "100% of security against governments is impossible to reach both online and offline.",
+    "arg23": "A number  of repressive governments have reacted to the growing influence of the internet by trying to control it, anonymity is needed to protect people from these aggressive measures.",
+    "arg24": "The Pakistani government  is increasingly clamping down on internet dissent at the expense of fundamental rights.",
+    "arg25": "According to the ‘Freedom of the Net ' 2018 report, China is the worst abuser of internet freedom in the world.",
+    "arg26": "China has also been accused of attempting  to expand its model to other countries by training foreign officials on regulating internet and offering technology, such as data analytics tools, facial recognition software, and telecoms hardware, to undemocratic governments.",
+    "arg27": "Security is more important than the individual right to anonymity.",
+    "arg28": "The right to life is always more important than the right of someone to keep something secret.",
+    "arg29": "Cyber bullies are protected by the right to remain anonymous. This puts people being bullied in harms way. The security of these people is hence more important than the bullies' right to anonymity.",
+    "arg30": "The way to prevent cyber-crimes and cyber-bullying is for the governments to implement stronger online control systems. That would result in more social control.",
+    "arg31": "Anonymity directly threatens security as it makes it hard to trace people who make threats online.",
+    "arg32": "Online black markets  function because buyers and sellers can remain anonymous."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Support"
+    ],
+    [
+      "arg3",
+      "arg4",
+      "Support"
+    ],
+    [
+      "arg4",
+      "arg5",
+      "Support"
+    ],
+    [
+      "arg3",
+      "arg6",
+      "Attack"
+    ],
+    [
+      "arg3",
+      "arg7",
+      "Support"
+    ],
+    [
+      "arg3",
+      "arg8",
+      "Attack"
+    ],
+    [
+      "arg8",
+      "arg9",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg10",
+      "Attack"
+    ],
+    [
+      "arg10",
+      "arg11",
+      "Support"
+    ],
+    [
+      "arg11",
+      "arg12",
+      "Support"
+    ],
+    [
+      "arg10",
+      "arg13",
+      "Support"
+    ],
+    [
+      "arg13",
+      "arg14",
+      "Support"
+    ],
+    [
+      "arg10",
+      "arg15",
+      "Support"
+    ],
+    [
+      "arg15",
+      "arg16",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg17",
+      "Support"
+    ],
+    [
+      "arg17",
+      "arg18",
+      "Support"
+    ],
+    [
+      "arg18",
+      "arg19",
+      "Support"
+    ],
+    [
+      "arg18",
+      "arg20",
+      "Support"
+    ],
+    [
+      "arg20",
+      "arg21",
+      "Support"
+    ],
+    [
+      "arg17",
+      "arg22",
+      "Attack"
+    ],
+    [
+      "arg17",
+      "arg23",
+      "Support"
+    ],
+    [
+      "arg23",
+      "arg24",
+      "Support"
+    ],
+    [
+      "arg23",
+      "arg25",
+      "Support"
+    ],
+    [
+      "arg25",
+      "arg26",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg27",
+      "Attack"
+    ],
+    [
+      "arg27",
+      "arg28",
+      "Support"
+    ],
+    [
+      "arg27",
+      "arg29",
+      "Support"
+    ],
+    [
+      "arg29",
+      "arg30",
+      "Attack"
+    ],
+    [
+      "arg27",
+      "arg31",
+      "Support"
+    ],
+    [
+      "arg31",
+      "arg32",
+      "Support"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

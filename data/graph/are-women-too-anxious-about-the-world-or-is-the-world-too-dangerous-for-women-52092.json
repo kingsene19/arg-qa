@@ -1,0 +1,111 @@
+{
+  "debate_name": "are-women-too-anxious-about-the-world-or-is-the-world-too-dangerous-for-women-52092",
+  "texts": {
+    "arg1": "The world is dangerous for everybody, but there is a significant difference between men and women with how they deal with the world.",
+    "arg2": "On average, women are more likely to be kidnapped  than men, 15-20 year olds being most frequent.",
+    "arg3": "Children are more likely to be abducted  by their own mothers or other women relatives.",
+    "arg4": "While most family abductions are women (60%), a key finding is that in terms of all kidnappings were perpetrated by male family members  (64%)",
+    "arg5": "Homicide is only one type of violence that people experience. Sexual assault, for example, is more common  among women than men.",
+    "arg6": "Almost all perpetrators (96%) of homicide  are men. Just because men are not perceptive of the risk men pose to other human beings does not mean women shouldn't either.",
+    "arg7": "In England and Wales, 93% of those who kill others are men .",
+    "arg8": "Not all men are dangerous, most are kind and mean the best.",
+    "arg9": "Women have no way to tell which man will be kind and which man will harm them. Therefore, they are best protected when they are wary of all men.",
+    "arg10": "The possibility of something bad happening is not a reason to avoid or be in a constant state of fear.",
+    "arg11": "If the possibility of something bad happening were a legitimate reason to avoid or be in a constant state of fear then, it would be legitimate to never drive a car for fear of an accident occuring.",
+    "arg12": "A vast majority of rapes  are committed by men known to the victim. This shows that women cannot even trust the men in their lives.",
+    "arg13": "Even if not all men are dangerous, men on average are still more likely to be dangerous to a woman than a woman is to a man.",
+    "arg14": "Women feel safe  around gay men. The dangers that women seek to avoid pertain exclusively to straight men.",
+    "arg15": "Since 97% of women are victims of violence, their measures are justified",
+    "arg16": "Women are just as capable as men (in most developed countries) of being safe without excessive measures of self defense",
+    "arg17": "Because men tend to be physically stronger than women, fear of harm inflicted by men is pervasive among women across countries.",
+    "arg18": "Women face an impossible task of navigating between two conflicting expectations: take excessive precautions and be called paranoid versus not be cautious and be blamed for any untoward event that might happen."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Attack"
+    ],
+    [
+      "arg3",
+      "arg4",
+      "Support"
+    ],
+    [
+      "arg3",
+      "arg5",
+      "Attack"
+    ],
+    [
+      "arg3",
+      "arg6",
+      "Attack"
+    ],
+    [
+      "arg3",
+      "arg7",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg8",
+      "Attack"
+    ],
+    [
+      "arg8",
+      "arg9",
+      "Attack"
+    ],
+    [
+      "arg9",
+      "arg10",
+      "Attack"
+    ],
+    [
+      "arg10",
+      "arg11",
+      "Support"
+    ],
+    [
+      "arg8",
+      "arg12",
+      "Attack"
+    ],
+    [
+      "arg8",
+      "arg13",
+      "Attack"
+    ],
+    [
+      "arg8",
+      "arg14",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg15",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg16",
+      "Attack"
+    ],
+    [
+      "arg16",
+      "arg17",
+      "Attack"
+    ],
+    [
+      "arg16",
+      "arg18",
+      "Attack"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

@@ -1,0 +1,326 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "adults",
+      "predicate": "should_not",
+      "object": "watch anime",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "belief that adults should not watch anime",
+      "predicate": "comes_from",
+      "object": "ignorance of those who don't watch it",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "many anime like Vinland Saga",
+      "predicate": "have_better_writing_and_plots_than",
+      "object": "most US live action movies today",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt4",
+      "subject": "anime",
+      "predicate": "are",
+      "object": "cartoons",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt5",
+      "subject": "cartoons",
+      "predicate": "are",
+      "object": "for children",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt6",
+      "subject": "anime",
+      "predicate": "do_not_have",
+      "object": "upper age limit restrictions",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt7",
+      "subject": "not all Western animation",
+      "predicate": "is_suitable_for",
+      "object": "children either",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt8",
+      "subject": "anime",
+      "predicate": "ranges_widely",
+      "object": "from children's content to mature audiences",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt9",
+      "subject": "many anime",
+      "predicate": "are_completely_inappropriate_for",
+      "object": "children to watch",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt10",
+      "subject": "anime includes hentai",
+      "predicate": "which_is",
+      "object": "pornographic Japanese animation unsuitable for children",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt11",
+      "subject": "hentai",
+      "predicate": "is_a_specific_sub-category_of",
+      "object": "anime that is pornographic in nature",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt12",
+      "subject": "many anime shows and movies",
+      "predicate": "have",
+      "object": "adult themes",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt13",
+      "subject": "Ghost in the Shell (1995)",
+      "predicate": "is_a_famous_anime_discussing",
+      "object": "philosophical questions about humanity",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt14",
+      "subject": "violence in Ghost in the Shell",
+      "predicate": "makes_it",
+      "object": "unsuitable for children",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt15",
+      "subject": "anime",
+      "predicate": "features_women_in",
+      "object": "sexually suggestive attire",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt16",
+      "subject": "many anime",
+      "predicate": "are_rated_R_due_to",
+      "object": "violence, language, and sexual themes",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt17",
+      "subject": "Seinen anime",
+      "predicate": "is_targeted_towards",
+      "object": "young adult men with adult themes unsuitable for young viewers",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt18",
+      "subject": "Seinen anime",
+      "predicate": "is_targeted_towards",
+      "object": "young men ages 18 to 40",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt19",
+      "subject": "anime shows like Beastars",
+      "predicate": "portray",
+      "object": "violence and overt sexuality despite being animated",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt20",
+      "subject": "Beastars",
+      "predicate": "depicts_animals",
+      "object": "being killed, having sex, and using profanity",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt21",
+      "subject": "having shows appealing to adults",
+      "predicate": "does_not_mean",
+      "object": "adults should watch them",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt22",
+      "subject": "many anime",
+      "predicate": "sexualize_minors_which_may",
+      "object": "encourage pedophilia",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt23",
+      "subject": "Josei Kosei cafes",
+      "predicate": "are_opening_globally_showcasing",
+      "object": "underage maids catering to adult men",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt24",
+      "subject": "South Park",
+      "predicate": "is_definitely_not",
+      "object": "suited to young children",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt25",
+      "subject": "South Park",
+      "predicate": "touches_on_topics_like",
+      "object": "masturbation, sex, and menstruation unsuitable for kids",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt26",
+      "subject": "adult cartoons",
+      "predicate": "exist",
+      "object": "so cartoons are not just for children",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt27",
+      "subject": "cartoon",
+      "predicate": "is_simply_a_form_of",
+      "object": "illustration whose content can be tailored to anyone",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt28",
+      "subject": "cartoons",
+      "predicate": "are_meant_to_be",
+      "object": "humorous while many anime portray darker elements",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt29",
+      "subject": "many anime",
+      "predicate": "deal_with_adult_subjects_like",
+      "object": "death, morality, society, and redemption",
+      "derivedFrom": "arg28"
+    },
+    {
+      "id": "stmt30",
+      "subject": "anime horror section",
+      "predicate": "is_popular_with",
+      "object": "many adults",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt31",
+      "subject": "some anime",
+      "predicate": "deal_with",
+      "object": "politics",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt32",
+      "subject": "many anime shows",
+      "predicate": "feature_school-age_children_and_their_challenges",
+      "object": "which adults would likely not be interested in",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt33",
+      "subject": "adults enjoying media with school-age protagonists",
+      "predicate": "empirically_falsifies",
+      "object": "the claim adults wouldn't be interested",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt34",
+      "subject": "whether adults would want to watch anime",
+      "predicate": "is_separate_from",
+      "object": "whether they should",
+      "derivedFrom": "arg32"
+    },
+    {
+      "id": "stmt35",
+      "subject": "schools",
+      "predicate": "are_a_prevalent_feature_of",
+      "object": "many anime",
+      "derivedFrom": "arg33"
+    },
+    {
+      "id": "stmt36",
+      "subject": "anime creators",
+      "predicate": "are_targeting",
+      "object": "children",
+      "derivedFrom": "arg34"
+    },
+    {
+      "id": "stmt37",
+      "subject": "watching too much anime",
+      "predicate": "means",
+      "object": "you won't grow up",
+      "derivedFrom": "arg35"
+    },
+    {
+      "id": "stmt38",
+      "subject": "some anime creators",
+      "predicate": "target",
+      "object": "adults rather than children",
+      "derivedFrom": "arg36"
+    },
+    {
+      "id": "stmt39",
+      "subject": "number of adult anime in the US",
+      "predicate": "is_a",
+      "object": "is_increasing",
+      "derivedFrom": "arg37"
+    },
+    {
+      "id": "stmt40",
+      "subject": "adults should not watch anime",
+      "predicate": "is",
+      "object": "a false stereotype",
+      "derivedFrom": "arg38"
+    },
+    {
+      "id": "stmt41",
+      "subject": "differences in Japanese and Western culture",
+      "predicate": "cause_anime_to_be_perceived_as",
+      "object": "only for children",
+      "derivedFrom": "arg39"
+    },
+    {
+      "id": "stmt42",
+      "subject": "some adults",
+      "predicate": "enjoy_anime_and_therefore",
+      "object": "should be allowed to watch it",
+      "derivedFrom": "arg40"
+    },
+    {
+      "id": "stmt43",
+      "subject": "anime",
+      "predicate": "is_no_different_from",
+      "object": "other entertainment adults enjoy such as TV genres",
+      "derivedFrom": "arg41"
+    },
+    {
+      "id": "stmt44",
+      "subject": "adults",
+      "predicate": "need_fun_and_anime_provides",
+      "object": "relaxing and fascinating entertainment",
+      "derivedFrom": "arg42"
+    },
+    {
+      "id": "stmt45",
+      "subject": "25% of Crunchyroll subscribers",
+      "predicate": "are_over",
+      "object": "35 years old",
+      "derivedFrom": "arg43"
+    },
+    {
+      "id": "stmt46",
+      "subject": "as adults",
+      "predicate": "they_can_watch",
+      "object": "whatever they want",
+      "derivedFrom": "arg43"
+    }
+  ]
+}

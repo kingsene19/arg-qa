@@ -1,0 +1,193 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "individual",
+      "predicate": "cannot_give",
+      "object": "authority they do not possess",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "baby",
+      "predicate": "lacks",
+      "object": "authority to change diaper",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "baby",
+      "predicate": "relies_on",
+      "object": "delegation of authority to others",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt4",
+      "subject": "small children in large families",
+      "predicate": "care_for",
+      "object": "other small children",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt5",
+      "subject": "baby",
+      "predicate": "cannot",
+      "object": "change diapers",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt6",
+      "subject": "authority",
+      "predicate": "is_a",
+      "object": "right to act in universally preferable way",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt7",
+      "subject": "authority",
+      "predicate": "can_mean",
+      "object": "acting in majority-preferred way",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt8",
+      "subject": "majority",
+      "predicate": "has",
+      "object": "multiple conflicting meanings",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt9",
+      "subject": "voting majority preference",
+      "predicate": "does_not_represent",
+      "object": "majority of people's preference",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt10",
+      "subject": "individual",
+      "predicate": "may_delegate",
+      "object": "authority to prepare a meal",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt11",
+      "subject": "delegated individual",
+      "predicate": "may_then",
+      "object": "prepare a meal",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt12",
+      "subject": "authority",
+      "predicate": "has_not_always_shown",
+      "object": "universally preferable behavior",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt13",
+      "subject": "dictatorships",
+      "predicate": "are_an_example_of",
+      "object": "forced authority",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt14",
+      "subject": "dictatorships",
+      "predicate": "concentrate_power_in",
+      "object": "one leader or group",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt15",
+      "subject": "dictatorships",
+      "predicate": "are_maintained_by",
+      "object": "repression and violence",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt16",
+      "subject": "preferable authority",
+      "predicate": "stems_from",
+      "object": "voluntary consent",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt17",
+      "subject": "individual",
+      "predicate": "may_not_delegate",
+      "object": "authority to murder",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt18",
+      "subject": "no individual",
+      "predicate": "can_authorize",
+      "object": "murder on their behalf",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt19",
+      "subject": "societies",
+      "predicate": "discourage",
+      "object": "murder for hire arrangements",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt20",
+      "subject": "power",
+      "predicate": "means",
+      "object": "authority given or delegated to a person or body",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt21",
+      "subject": "governments",
+      "predicate": "derive_just_powers_from",
+      "object": "consent of the governed",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt22",
+      "subject": "individual",
+      "predicate": "cannot_exercise_authority_on_behalf_of",
+      "object": "others without having it themselves",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt23",
+      "subject": "two individuals without murder authority",
+      "predicate": "cannot_delegate",
+      "object": "murder authority to a third person",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt24",
+      "subject": "individuals",
+      "predicate": "have_zero_authority_to",
+      "object": "murder",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt25",
+      "subject": "zero authority added together",
+      "predicate": "still_yields",
+      "object": "zero authority",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt26",
+      "subject": "monopoly on violent force",
+      "predicate": "enables",
+      "object": "effective murder without repercussion",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt27",
+      "subject": "effective authority to murder",
+      "predicate": "differs_from",
+      "object": "legitimate authority to murder",
+      "derivedFrom": "arg18"
+    }
+  ]
+}

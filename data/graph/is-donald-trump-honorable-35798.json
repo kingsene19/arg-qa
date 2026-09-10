@@ -1,0 +1,423 @@
+{
+  "debate_name": "is-donald-trump-honorable-35798",
+  "texts": {
+    "arg1": "Donald Trump is honorable .",
+    "arg2": "He is vindictive.",
+    "arg3": "Trump is vindictive towards  anyone who is critical of him.",
+    "arg4": "Trump stated  that U.S Senator John McCain was not a war hero because he was captured.",
+    "arg5": "Even when McCain was diagnosed with terminal brain cancer, Trump did not express any concern, but instead criticized him  for voting against the repeal of Obamacare.",
+    "arg6": "Trump is vindictive even towards his family.",
+    "arg7": "Trump terminated  his nephew’s family medical coverage a week after he challenged the will of their father, Fred Trump.",
+    "arg8": "He was elected unethically through Cambridge Analytica scandal .",
+    "arg9": "He has kept a lot of his campaign promises.",
+    "arg10": "Trump has only kept 18%  of his promises.",
+    "arg11": "Trump kept his promise to \"create a private White House hotline  to make sure that no valid complaint about the VA ever falls through the cracks.\"",
+    "arg12": "Trump has successfully reversed  Obama's 2016 gun executive order.",
+    "arg13": "Trumps use of twitter offers an unprecedented window of transparency into the president's mind and opinion on various topics.",
+    "arg14": "Just because someone communicates doesn't automatically make them honorable.",
+    "arg15": "Trump  often used Twitter  to spread conspiracy  theories .",
+    "arg16": "Trump has been involved in immoral actions towards women.",
+    "arg17": "He has suggested that he can get away with  sexually assaulting women just because he's a star .",
+    "arg18": "Famous people often do  get away with sexual assault. Trump was simply stating that fact; and stating the truth doesn't make someone dishonorable.",
+    "arg19": "Trump did not simply state that many famous people get away with sexual assault is honorable; he bragged that he could personally had the power to, without any real consequence, sexually assault and harass women.",
+    "arg20": "He cheated  on his wife.",
+    "arg21": "He cheated on all of his wives.",
+    "arg22": "Trump had an affair with Marla Maples  while he was still married to Ivana.",
+    "arg23": "Trump's lawyer Michael Cohen pleaded guilty to facilitating a $130,000  payment to former adult film star Stormy Daniels to keep her from speaking about her affair with Trump.",
+    "arg24": "Stormy Daniels claims that she had an affair with Trump in 2006 , a year after he married Melania and just months after the first lady gave birth to Barron.",
+    "arg25": "He has been accused of  sexually assaulting women.",
+    "arg26": "He admitted to grabbing women by the private parts.",
+    "arg27": "He killed at least 700 people  with his pointless rallies and spread Covid.",
+    "arg28": "He is a philanthropic president.",
+    "arg29": "He has donated his presidential salary.",
+    "arg30": "In 2019 , he donated $100,000 from his salary to the Department of Homeland Security.",
+    "arg31": "Trump has been profiting  from his presidency in an unprecedented way.",
+    "arg32": "His salary is a pittance  compared to how much he has profited from the presidency in violation of the emoluments clause.",
+    "arg33": "Democrat accusations of Trump violating the emoluments clause were dismissed  by a federal court.",
+    "arg34": "The lawsuit was dismissed for lack of standing to bring the suit, not because the accusations were lacking in veracity, validity, or viability.",
+    "arg35": "Trump donated $100,000 of his salary  to fight Coronavirus.",
+    "arg36": "The honorableness of this act is somewhat countered by Trump seeking to cut the CDC's budget .",
+    "arg37": "He has misused  charitable funds.",
+    "arg38": "Trump used charity to bolster his campaign and settle business debts .",
+    "arg39": "Trump is a bigot.",
+    "arg40": "His rhetoric promotes discrimination  toward various groups  of people of color.",
+    "arg41": "The power and influence of the news media is conveniently ignored when, in fact, their increased focus on identity politics and highlighting race has exacerbated the problem.",
+    "arg42": "Trump is racist.",
+    "arg43": "He was forced to settle  on a charge for racism in 1975.",
+    "arg44": "Even though he was charged for racism, he was not found guilty of the same.",
+    "arg45": "It's unfair to judge a person's character today for something that happened over forty years ago. People change.",
+    "arg46": "It would only be unfair if he had clearly and truly changed for the better.",
+    "arg47": "Trump has frequently attached racist connotations  to the Coronavirus.",
+    "arg48": "He has mocked  a disabled reporter.",
+    "arg49": "Trump has mocked several able-bodied people in a similar manner , which shows that he wasn't mocking the reporter for being disabled.",
+    "arg50": "A collection of Trump's speeches  have shown that when he speaks that way, he is mocking dishonesty and insincerity. This is what he was mocking in the case of the reporter.",
+    "arg51": "Trump has stolen from charity .",
+    "arg52": "Although Trump has not disputed this part of the Micheal Cohen testimony, it has not been proven to be true in court or otherwise.",
+    "arg53": "Trump is a liar.",
+    "arg54": "He exaggerates a lot.",
+    "arg55": "He said  that he  reads the Bible  more than anyone.",
+    "arg56": "Trump has claimed 291 times that the U.S. economy under his rule has been the best in history .",
+    "arg57": "Trump has lied 257 times that the US-Mexico border wall is being built .",
+    "arg58": "Trump continues to falsely claim  that he won the 2020 presidential election.",
+    "arg59": "From the Washington Post: Trump’s false or misleading claims total 30,573  over 4 years.",
+    "arg60": "He has withdrawn America from many international treaties , agreements and accords.",
+    "arg61": "This does not include his questioning of the IMF (to which he also perverts the purpose ), WHO,  or withdrawal from the international Arms  Trade Treaty , among many others in the past 18 months.",
+    "arg62": "He has boasted about the size of his nuclear  bomb button.",
+    "arg63": "It is not honorable to brag of ones accomplishments, or to claim superiority the way Trump does.",
+    "arg64": "Trump consistently shows a lack of humility .",
+    "arg65": "Trump claimed credit in advance for finding a cure for Covid-19 by stating , \"I once mentioned that maybe it does go away with heat and light. And people didn’t like that statement very much.\"",
+    "arg66": "That isn't claiming credit for finding a cure. The article also notes him saying \"And I just threw it out as a suggestion.\" It just so happened that the facts turned out to back up his hypothesis.",
+    "arg67": "Suggesting that sunlight might kill a virus on external surfaces is not the same thing as claiming to have found a cure.",
+    "arg68": "He turned his back on the Kurds and Canadians.",
+    "arg69": "Trump gave the green light to Turkish President to invade northern Syria, and in the process commit an “ethnic cleansing ” of the Kurds.",
+    "arg70": "He forced 3M to stop sending masks to Canada  during Covid-19."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Support"
+    ],
+    [
+      "arg3",
+      "arg4",
+      "Support"
+    ],
+    [
+      "arg4",
+      "arg5",
+      "Support"
+    ],
+    [
+      "arg3",
+      "arg6",
+      "Support"
+    ],
+    [
+      "arg6",
+      "arg7",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg8",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg9",
+      "Support"
+    ],
+    [
+      "arg9",
+      "arg10",
+      "Attack"
+    ],
+    [
+      "arg9",
+      "arg11",
+      "Support"
+    ],
+    [
+      "arg9",
+      "arg12",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg13",
+      "Support"
+    ],
+    [
+      "arg13",
+      "arg14",
+      "Attack"
+    ],
+    [
+      "arg13",
+      "arg15",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg16",
+      "Attack"
+    ],
+    [
+      "arg16",
+      "arg17",
+      "Support"
+    ],
+    [
+      "arg17",
+      "arg18",
+      "Attack"
+    ],
+    [
+      "arg18",
+      "arg19",
+      "Attack"
+    ],
+    [
+      "arg16",
+      "arg20",
+      "Support"
+    ],
+    [
+      "arg20",
+      "arg21",
+      "Support"
+    ],
+    [
+      "arg21",
+      "arg22",
+      "Support"
+    ],
+    [
+      "arg20",
+      "arg23",
+      "Support"
+    ],
+    [
+      "arg23",
+      "arg24",
+      "Support"
+    ],
+    [
+      "arg16",
+      "arg25",
+      "Support"
+    ],
+    [
+      "arg25",
+      "arg26",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg27",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg28",
+      "Support"
+    ],
+    [
+      "arg28",
+      "arg29",
+      "Support"
+    ],
+    [
+      "arg29",
+      "arg30",
+      "Support"
+    ],
+    [
+      "arg29",
+      "arg31",
+      "Attack"
+    ],
+    [
+      "arg29",
+      "arg32",
+      "Attack"
+    ],
+    [
+      "arg32",
+      "arg33",
+      "Attack"
+    ],
+    [
+      "arg33",
+      "arg34",
+      "Attack"
+    ],
+    [
+      "arg29",
+      "arg35",
+      "Support"
+    ],
+    [
+      "arg35",
+      "arg36",
+      "Attack"
+    ],
+    [
+      "arg28",
+      "arg37",
+      "Attack"
+    ],
+    [
+      "arg37",
+      "arg38",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg39",
+      "Attack"
+    ],
+    [
+      "arg39",
+      "arg40",
+      "Support"
+    ],
+    [
+      "arg40",
+      "arg41",
+      "Attack"
+    ],
+    [
+      "arg39",
+      "arg42",
+      "Support"
+    ],
+    [
+      "arg42",
+      "arg43",
+      "Support"
+    ],
+    [
+      "arg43",
+      "arg44",
+      "Attack"
+    ],
+    [
+      "arg43",
+      "arg45",
+      "Attack"
+    ],
+    [
+      "arg45",
+      "arg46",
+      "Attack"
+    ],
+    [
+      "arg42",
+      "arg47",
+      "Support"
+    ],
+    [
+      "arg39",
+      "arg48",
+      "Support"
+    ],
+    [
+      "arg48",
+      "arg49",
+      "Attack"
+    ],
+    [
+      "arg48",
+      "arg50",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg51",
+      "Attack"
+    ],
+    [
+      "arg51",
+      "arg52",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg53",
+      "Attack"
+    ],
+    [
+      "arg53",
+      "arg54",
+      "Support"
+    ],
+    [
+      "arg54",
+      "arg55",
+      "Support"
+    ],
+    [
+      "arg53",
+      "arg56",
+      "Support"
+    ],
+    [
+      "arg53",
+      "arg57",
+      "Support"
+    ],
+    [
+      "arg53",
+      "arg58",
+      "Support"
+    ],
+    [
+      "arg53",
+      "arg59",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg60",
+      "Attack"
+    ],
+    [
+      "arg60",
+      "arg61",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg62",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg63",
+      "Attack"
+    ],
+    [
+      "arg63",
+      "arg64",
+      "Support"
+    ],
+    [
+      "arg63",
+      "arg65",
+      "Support"
+    ],
+    [
+      "arg65",
+      "arg66",
+      "Attack"
+    ],
+    [
+      "arg65",
+      "arg67",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg68",
+      "Attack"
+    ],
+    [
+      "arg68",
+      "arg69",
+      "Support"
+    ],
+    [
+      "arg68",
+      "arg70",
+      "Support"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

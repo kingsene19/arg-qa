@@ -1,0 +1,195 @@
+{
+  "debate_name": "should-people-with-mental-health-conditions-be-able-to-become-mental-health-nurses-15674",
+  "texts": {
+    "arg1": "People with mental health conditions should be able to become mental health nurses.",
+    "arg2": "There is a shortage of staff for wardens in prisons, so by the logic of this topic you might as well ask criminals to be the wardens. This is patently absurd.",
+    "arg3": "Criminals are dangerous people or people proven to have broken a law. People with mental illness just have a brain that doesn't work correctly. Unless the assumption is that mentally ill people are dangerous, it makes no sense to compare that.",
+    "arg4": "This argument doesn't take into consideration that experiencing a mental health condition is a natural part of being human. Arguably everybody experiences some level of MH difficulties at some time in their lives, and not through choice. It's categorically different from appointing a prisoner (someone who has chosen to live outside the standard set by society) into a professional position of responsibility.",
+    "arg5": "It's not fair to force someone out of their profession simply because they develop a condition.",
+    "arg6": "If the condition is potentially going to compromise others who are vulnerable, then it is perfectly fair.",
+    "arg7": "It is against the law to discriminate against people with a mental health condition.",
+    "arg8": "Equally, it is unfair to discriminate against someone who struggled with their mental health in their teenage years/ early adulthood but who has made significant recovery and wishes to pursue a subsequent career in mental health nursing.",
+    "arg9": "There are many mental health conditions that would not prevent someone from doing their job well as a mental health nurse.",
+    "arg10": "The state of one's mental health is difficult to judge, especially by the individual themselves. This makes it difficult to judge whether mental health issues would interfere with working in a specific job.",
+    "arg11": "1/4 people have mental health problems . To not hire someone on the basis that they have a condition would be counterproductive, leading to even greater staffing shortages and pressure on services.",
+    "arg12": "Peoples capacity to perform a job should be measured by whether they have the required attributes. Whether someone has been diagnosed with a given condition should not be considered whatsoever.",
+    "arg13": "People with a lived experience of poor mental health can be more aware of how a patient would like to be supported with their own problems.",
+    "arg14": "Empathic relationships reduce stress levels  and therewith support recovery.",
+    "arg15": "This is untrue. They will have an understanding of their own issues, but mental health is so unique and nuanced to each individual that trying to superimpose what helped them in their lives onto other people is potentially damaging.",
+    "arg16": "Patients will feel more comfortable talking to a nurse who they know understands what they are going through - in the same way that Peer Support Workers are already employed - especially with sensitive subjects like self-harm.",
+    "arg17": "This varies from person to person. Some may find it irritating to have somebody who over-identifies with their issues when they just want to be left alone.",
+    "arg18": "A person with lived experiences of their own may have additional coping strategies and other tips that they can share with their patients.",
+    "arg19": "Having a mental health issue could make it harder to deal with the pressure and stress that naturally accompanies the nursing industry.",
+    "arg20": "Mental health problems vary in severity. Not everyone who has a mental health problem is unable to cope with stress and pressure.",
+    "arg21": "Some mental health conditions such as panic attacks or PTSD can immediately render a person terrified and frozen with fear. This is not a reliable quality in such a demanding environment where a nurse needs to remain calm under pressure.",
+    "arg22": "History of a disorder doesn’t say that they currently have the disorder; it has at some point been an issue.  Most mental illness can be treated to cure or at least managed levels.",
+    "arg23": "Those with such illnesses can learn strategies and coping mechanisms to avoid such a situation",
+    "arg24": "Mental health condition is an incredibly vague term, which could apply to chronic stress, and thus the majority of people in the medical profession. Each condition should be assessed seperately for its likely impact - a blanket ban makes no sense.",
+    "arg25": "Even within a single diagnosis, e.g. depression, the symptoms tend to be very heterogenous..- it is better for individuals within a given mental health category (e.g. depressed) be assessed individually for how their illness is likely to impact their job performance.",
+    "arg26": "Mental Health Foundation  published statistics showing that 70 million sick days each year in the UK are taken for mental health problems. This would place additional pressure on the services if nurses were off sick more often.",
+    "arg27": "This is true of literally any profession, and it assumes that mental health problems are exclusive to people diagnosed with mental illnesses, which is not the case. e.g. greaving over the loss of a loved one counts as a mental health problem, but the greaving person is not classified as mentally ill.",
+    "arg28": "The logical consequence of this argument being applied consistently over all professions would be the unemployment of everyone with a mental healh condition, which is at least 25% of the population.",
+    "arg29": "It could undermine the therapeutic relationship between a nurse and a patient if that nurse is later admitted to a psychiatric ward where they had worked.",
+    "arg30": "They could be moved elsewhere if that was shown to be the case.",
+    "arg31": "It does not protect confidentiality for the nurse if they are being treated by familiar professionals, or in the same environment as their own patients, about the state of their own mental health.",
+    "arg32": "Medical professionals, mental health workers included, often choose a place for treatment different from the one where they work for this exact reason."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Attack"
+    ],
+    [
+      "arg3",
+      "arg4",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg5",
+      "Support"
+    ],
+    [
+      "arg5",
+      "arg6",
+      "Attack"
+    ],
+    [
+      "arg5",
+      "arg7",
+      "Support"
+    ],
+    [
+      "arg5",
+      "arg8",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg9",
+      "Support"
+    ],
+    [
+      "arg9",
+      "arg10",
+      "Attack"
+    ],
+    [
+      "arg9",
+      "arg11",
+      "Support"
+    ],
+    [
+      "arg9",
+      "arg12",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg13",
+      "Support"
+    ],
+    [
+      "arg13",
+      "arg14",
+      "Support"
+    ],
+    [
+      "arg13",
+      "arg15",
+      "Attack"
+    ],
+    [
+      "arg13",
+      "arg16",
+      "Support"
+    ],
+    [
+      "arg16",
+      "arg17",
+      "Attack"
+    ],
+    [
+      "arg13",
+      "arg18",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg19",
+      "Attack"
+    ],
+    [
+      "arg19",
+      "arg20",
+      "Attack"
+    ],
+    [
+      "arg19",
+      "arg21",
+      "Support"
+    ],
+    [
+      "arg21",
+      "arg22",
+      "Attack"
+    ],
+    [
+      "arg21",
+      "arg23",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg24",
+      "Support"
+    ],
+    [
+      "arg24",
+      "arg25",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg26",
+      "Attack"
+    ],
+    [
+      "arg26",
+      "arg27",
+      "Attack"
+    ],
+    [
+      "arg27",
+      "arg28",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg29",
+      "Attack"
+    ],
+    [
+      "arg29",
+      "arg30",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg31",
+      "Attack"
+    ],
+    [
+      "arg31",
+      "arg32",
+      "Attack"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

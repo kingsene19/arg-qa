@@ -1,0 +1,508 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "Donald Trump",
+      "predicate": "is",
+      "object": "honorable",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "Trump",
+      "predicate": "is",
+      "object": "vindictive",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "Trump",
+      "predicate": "is_vindictive_towards",
+      "object": "anyone critical of him",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt4",
+      "subject": "Trump",
+      "predicate": "stated_that",
+      "object": "John McCain was not a war hero because he was captured",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt5",
+      "subject": "Trump",
+      "predicate": "criticized_McCain_for",
+      "object": "voting against Obamacare repeal even after terminal brain cancer diagnosis",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt6",
+      "subject": "Trump",
+      "predicate": "is_vindictive_even_towards",
+      "object": "his own family",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt7",
+      "subject": "Trump",
+      "predicate": "terminated_nephew's_family_medical_coverage",
+      "object": "after nephew challenged Fred Trump's will",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt8",
+      "subject": "Trump",
+      "predicate": "was_elected_unethically_through",
+      "object": "Cambridge Analytica scandal",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt9",
+      "subject": "Trump",
+      "predicate": "has_kept",
+      "object": "many campaign promises",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt10",
+      "subject": "Trump",
+      "predicate": "has_kept_only",
+      "object": "18% of his promises",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt11",
+      "subject": "Trump",
+      "predicate": "kept_promise_to_create",
+      "object": "private White House VA complaint hotline",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt12",
+      "subject": "Trump",
+      "predicate": "successfully_reversed",
+      "object": "Obama's 2016 gun executive order",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt13",
+      "subject": "Trump's Twitter use",
+      "predicate": "offers",
+      "object": "unprecedented transparency into president's views",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt14",
+      "subject": "communicating openly",
+      "predicate": "does_not_automatically_make",
+      "object": "someone honorable",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt15",
+      "subject": "Trump",
+      "predicate": "often_used_Twitter_to",
+      "object": "spread conspiracy theories",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt16",
+      "subject": "Trump",
+      "predicate": "has_been_involved_in",
+      "object": "immoral actions towards women",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt17",
+      "subject": "Trump",
+      "predicate": "suggested_he_could_get_away_with",
+      "object": "sexually assaulting women because he is a star",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt18",
+      "subject": "famous people",
+      "predicate": "often_do_get_away_with",
+      "object": "sexual assault",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt19",
+      "subject": "Trump was stating that fact",
+      "predicate": "does_not_make",
+      "object": "him dishonorable",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt20",
+      "subject": "Trump",
+      "predicate": "bragged_about_personally_having_power_to",
+      "object": "sexually assault women without consequence",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt21",
+      "subject": "Trump",
+      "predicate": "cheated_on",
+      "object": "his wife",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt22",
+      "subject": "Trump",
+      "predicate": "cheated_on",
+      "object": "all of his wives",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt23",
+      "subject": "Trump",
+      "predicate": "had_an_affair_with",
+      "object": "Marla Maples while married to Ivana",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt24",
+      "subject": "Trump's lawyer Michael Cohen",
+      "predicate": "pleaded_guilty_to_facilitating",
+      "object": "$130,000 payment to Stormy Daniels to silence her",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt25",
+      "subject": "Stormy Daniels",
+      "predicate": "claims_affair_with_Trump_in",
+      "object": "2006, after he married Melania and Barron was born",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt26",
+      "subject": "Trump",
+      "predicate": "has_been_accused_of",
+      "object": "sexually assaulting women",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt27",
+      "subject": "Trump",
+      "predicate": "admitted_to",
+      "object": "grabbing women by the genitals",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt28",
+      "subject": "Trump",
+      "predicate": "killed_at_least_700_people_with",
+      "object": "pointless rallies and spread of Covid",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt29",
+      "subject": "Trump",
+      "predicate": "is",
+      "object": "a philanthropic president",
+      "derivedFrom": "arg28"
+    },
+    {
+      "id": "stmt30",
+      "subject": "Trump",
+      "predicate": "has_donated",
+      "object": "his presidential salary",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt31",
+      "subject": "Trump",
+      "predicate": "donated_$100,000_of_salary_to",
+      "object": "Department of Homeland Security in 2019",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt32",
+      "subject": "Trump",
+      "predicate": "has_been_profiting_from",
+      "object": "his presidency in unprecedented ways",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt33",
+      "subject": "Trump's salary donation",
+      "predicate": "is_a_pittance_compared_to",
+      "object": "profits from presidency violating emoluments clause",
+      "derivedFrom": "arg32"
+    },
+    {
+      "id": "stmt34",
+      "subject": "Democrat accusations of Trump violating emoluments clause",
+      "predicate": "were_dismissed_by",
+      "object": "a federal court",
+      "derivedFrom": "arg33"
+    },
+    {
+      "id": "stmt35",
+      "subject": "lawsuit dismissal",
+      "predicate": "was_for",
+      "object": "lack of standing not lack of validity of accusations",
+      "derivedFrom": "arg34"
+    },
+    {
+      "id": "stmt36",
+      "subject": "Trump",
+      "predicate": "donated_$100,000_of_salary_to",
+      "object": "fight Coronavirus",
+      "derivedFrom": "arg35"
+    },
+    {
+      "id": "stmt37",
+      "subject": "Trump's donation to fight Covid",
+      "predicate": "is_countered_by",
+      "object": "Trump seeking to cut CDC budget",
+      "derivedFrom": "arg36"
+    },
+    {
+      "id": "stmt38",
+      "subject": "Trump",
+      "predicate": "has_misused",
+      "object": "charitable funds",
+      "derivedFrom": "arg37"
+    },
+    {
+      "id": "stmt39",
+      "subject": "Trump",
+      "predicate": "used_charity_to",
+      "object": "bolster campaign and settle business debts",
+      "derivedFrom": "arg38"
+    },
+    {
+      "id": "stmt40",
+      "subject": "Trump",
+      "predicate": "is",
+      "object": "a bigot",
+      "derivedFrom": "arg39"
+    },
+    {
+      "id": "stmt41",
+      "subject": "Trump's rhetoric",
+      "predicate": "promotes_discrimination_toward",
+      "object": "various groups of people of color",
+      "derivedFrom": "arg40"
+    },
+    {
+      "id": "stmt42",
+      "subject": "news media's focus on identity politics",
+      "predicate": "has_exacerbated",
+      "object": "racial discrimination problems",
+      "derivedFrom": "arg41"
+    },
+    {
+      "id": "stmt43",
+      "subject": "Trump",
+      "predicate": "is",
+      "object": "racist",
+      "derivedFrom": "arg42"
+    },
+    {
+      "id": "stmt44",
+      "subject": "Trump",
+      "predicate": "was_forced_to_settle",
+      "object": "on a racism charge in 1975",
+      "derivedFrom": "arg43"
+    },
+    {
+      "id": "stmt45",
+      "subject": "Trump",
+      "predicate": "was_charged_for_racism_but",
+      "object": "not found guilty",
+      "derivedFrom": "arg44"
+    },
+    {
+      "id": "stmt46",
+      "subject": "judging someone today",
+      "predicate": "is_unfair_for",
+      "object": "actions over forty years ago",
+      "derivedFrom": "arg45"
+    },
+    {
+      "id": "stmt47",
+      "subject": "people",
+      "predicate": "can",
+      "object": "change",
+      "derivedFrom": "arg45"
+    },
+    {
+      "id": "stmt48",
+      "subject": "it is only unfair to judge Trump for past racism",
+      "predicate": "if_he_has",
+      "object": "clearly changed for the better",
+      "derivedFrom": "arg46"
+    },
+    {
+      "id": "stmt49",
+      "subject": "Trump",
+      "predicate": "has_frequently_attached",
+      "object": "racist connotations to Coronavirus",
+      "derivedFrom": "arg47"
+    },
+    {
+      "id": "stmt50",
+      "subject": "Trump",
+      "predicate": "has_mocked",
+      "object": "a disabled reporter",
+      "derivedFrom": "arg48"
+    },
+    {
+      "id": "stmt51",
+      "subject": "Trump",
+      "predicate": "has_mocked_several_able-bodied_people_in",
+      "object": "similar manner showing disability was not the target",
+      "derivedFrom": "arg49"
+    },
+    {
+      "id": "stmt52",
+      "subject": "Trump's mocking style",
+      "predicate": "is_used_to_mock",
+      "object": "dishonesty and insincerity not disability",
+      "derivedFrom": "arg50"
+    },
+    {
+      "id": "stmt53",
+      "subject": "Trump",
+      "predicate": "has_stolen_from",
+      "object": "charity",
+      "derivedFrom": "arg51"
+    },
+    {
+      "id": "stmt54",
+      "subject": "charity theft claim",
+      "predicate": "has_not_been_proven_in",
+      "object": "court",
+      "derivedFrom": "arg52"
+    },
+    {
+      "id": "stmt55",
+      "subject": "Trump",
+      "predicate": "is",
+      "object": "a liar",
+      "derivedFrom": "arg53"
+    },
+    {
+      "id": "stmt56",
+      "subject": "Trump",
+      "predicate": "exaggerates",
+      "object": "a lot",
+      "derivedFrom": "arg54"
+    },
+    {
+      "id": "stmt57",
+      "subject": "Trump",
+      "predicate": "claimed_to_read",
+      "object": "the Bible more than anyone",
+      "derivedFrom": "arg55"
+    },
+    {
+      "id": "stmt58",
+      "subject": "Trump",
+      "predicate": "has_claimed_291_times_that",
+      "object": "US economy under his rule was best in history",
+      "derivedFrom": "arg56"
+    },
+    {
+      "id": "stmt59",
+      "subject": "Trump",
+      "predicate": "has_lied_257_times_that",
+      "object": "the US-Mexico border wall is being built",
+      "derivedFrom": "arg57"
+    },
+    {
+      "id": "stmt60",
+      "subject": "Trump",
+      "predicate": "continues_to_falsely_claim",
+      "object": "he won the 2020 presidential election",
+      "derivedFrom": "arg58"
+    },
+    {
+      "id": "stmt61",
+      "subject": "Trump",
+      "predicate": "made_30,573_false_or_misleading_claims",
+      "object": "over 4 years according to Washington Post",
+      "derivedFrom": "arg59"
+    },
+    {
+      "id": "stmt62",
+      "subject": "Trump",
+      "predicate": "has_withdrawn_America_from",
+      "object": "many international treaties and accords",
+      "derivedFrom": "arg60"
+    },
+    {
+      "id": "stmt63",
+      "subject": "Trump's withdrawals",
+      "predicate": "include_questioning_of",
+      "object": "IMF, WHO, and Arms Trade Treaty among others",
+      "derivedFrom": "arg61"
+    },
+    {
+      "id": "stmt64",
+      "subject": "Trump",
+      "predicate": "has_boasted_about",
+      "object": "the size of his nuclear bomb button",
+      "derivedFrom": "arg62"
+    },
+    {
+      "id": "stmt65",
+      "subject": "bragging of accomplishments and claiming superiority",
+      "predicate": "is_not",
+      "object": "honorable",
+      "derivedFrom": "arg63"
+    },
+    {
+      "id": "stmt66",
+      "subject": "Trump",
+      "predicate": "consistently_shows",
+      "object": "a lack of humility",
+      "derivedFrom": "arg64"
+    },
+    {
+      "id": "stmt67",
+      "subject": "Trump",
+      "predicate": "claimed_credit_in_advance_for",
+      "object": "finding a Covid cure via heat and light hypothesis",
+      "derivedFrom": "arg65"
+    },
+    {
+      "id": "stmt68",
+      "subject": "Trump's statement",
+      "predicate": "was_a_suggestion_not",
+      "object": "a claim to have found a cure",
+      "derivedFrom": "arg66"
+    },
+    {
+      "id": "stmt69",
+      "subject": "suggesting sunlight kills virus on surfaces",
+      "predicate": "is_not_the_same_as",
+      "object": "claiming to have found a cure",
+      "derivedFrom": "arg67"
+    },
+    {
+      "id": "stmt70",
+      "subject": "Trump",
+      "predicate": "turned_his_back_on",
+      "object": "the Kurds and Canadians",
+      "derivedFrom": "arg68"
+    },
+    {
+      "id": "stmt71",
+      "subject": "Trump",
+      "predicate": "gave_green_light_to_Turkey_to",
+      "object": "invade northern Syria and ethnically cleanse the Kurds",
+      "derivedFrom": "arg69"
+    },
+    {
+      "id": "stmt72",
+      "subject": "Trump",
+      "predicate": "forced_3M_to_stop_sending_masks_to",
+      "object": "Canada during Covid-19",
+      "derivedFrom": "arg70"
+    }
+  ]
+}

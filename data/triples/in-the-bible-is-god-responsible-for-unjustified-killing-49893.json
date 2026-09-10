@@ -1,0 +1,613 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "God",
+      "predicate": "is_responsible_for",
+      "object": "unjustified killing in the Bible",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "God's prophecies",
+      "predicate": "include",
+      "object": "unjust killing",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt3",
+      "subject": "killing of the Samaritans (Hosea 13:16)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt4",
+      "subject": "violence in prophecy against Babylon (Isaiah 13:15-16)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt5",
+      "subject": "killings unjustified to humans",
+      "predicate": "may_be",
+      "object": "justified in the eyes of God",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt6",
+      "subject": "God",
+      "predicate": "is",
+      "object": "omniscient",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt7",
+      "subject": "justification for killing",
+      "predicate": "may_be",
+      "object": "known only to God",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt8",
+      "subject": "Jesus on earth",
+      "predicate": "never_killed",
+      "object": "anyone for any reason",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt9",
+      "subject": "Revelation 19:15",
+      "predicate": "states_Jesus_will",
+      "object": "strike down the nations",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt10",
+      "subject": "Old Testament",
+      "predicate": "describes_Jesus_as",
+      "object": "one who would not inflict harm in delivering justice",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt11",
+      "subject": "golden calf incident (Exodus 32:27-28)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt12",
+      "subject": "Jesus",
+      "predicate": "was_sent_to_die_brutally",
+      "object": "for sins of all humanity despite being sinless",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt13",
+      "subject": "crucifixion of Jesus",
+      "predicate": "is",
+      "object": "unfair and unjustified",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt14",
+      "subject": "Jesus",
+      "predicate": "is_part_of",
+      "object": "the trinity",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt15",
+      "subject": "Jesus's crucifixion",
+      "predicate": "was_an_act_of",
+      "object": "God's self-sacrifice and martyrdom",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt16",
+      "subject": "Jesus at Gethsemane",
+      "predicate": "prayed_for",
+      "object": "removal of suffering",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt17",
+      "subject": "Jesus",
+      "predicate": "was_compelled_by",
+      "object": "God's will to suffer",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt18",
+      "subject": "saying I want what you want",
+      "predicate": "is_equal_to",
+      "object": "providing consent",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt19",
+      "subject": "Luke reported",
+      "predicate": "Jesus experienced",
+      "object": "hematohidrosis from extreme stress",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt20",
+      "subject": "Luke 22:44",
+      "predicate": "uses",
+      "object": "simile not literal description of blood sweat",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt21",
+      "subject": "Luke 22:43-44",
+      "predicate": "is_missing_from",
+      "object": "some early manuscripts",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt22",
+      "subject": "fear or anxiety",
+      "predicate": "does_not",
+      "object": "invalidate consent",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt23",
+      "subject": "Jesus's death",
+      "predicate": "enables",
+      "object": "millions of Christians to have eternal life",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt24",
+      "subject": "benefit of salvation",
+      "predicate": "outweighs",
+      "object": "tragedy of death",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt25",
+      "subject": "Jesus",
+      "predicate": "acted_as",
+      "object": "sacrificial lamb atoning for others' sins",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt26",
+      "subject": "God-sanctioned killings in the Bible",
+      "predicate": "have",
+      "object": "justifying factors",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt27",
+      "subject": "Old Testament killings",
+      "predicate": "were_justified_to",
+      "object": "atone for sins",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt28",
+      "subject": "Jesus's sacrifice",
+      "predicate": "removes_need_for",
+      "object": "violent atonement in present day",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt29",
+      "subject": "God-sanctioned killings",
+      "predicate": "targeted",
+      "object": "wicked people who deserved punishment",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt30",
+      "subject": "some passages",
+      "predicate": "involve_killing_of",
+      "object": "innocent people including women and children",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt31",
+      "subject": "Numbers 31:17-18",
+      "predicate": "describes_slaying_of",
+      "object": "innocent women and children",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt32",
+      "subject": "Numbers 31 order",
+      "predicate": "was_given_by",
+      "object": "Moses not explicitly approved by God",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt33",
+      "subject": "God",
+      "predicate": "is_permitted_to_kill_where_humans_are_not",
+      "object": "because he is the author of life",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt34",
+      "subject": "God",
+      "predicate": "wiped_out",
+      "object": "nearly all of humanity with a flood",
+      "derivedFrom": "arg28"
+    },
+    {
+      "id": "stmt35",
+      "subject": "Deuteronomy 13:15",
+      "predicate": "orders",
+      "object": "destruction of towns following troublemakers",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt36",
+      "subject": "Deuteronomy 13:15",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg29"
+    },
+    {
+      "id": "stmt37",
+      "subject": "Old Testament death penalties",
+      "predicate": "are_examples_of",
+      "object": "unjustified killing",
+      "derivedFrom": "arg30"
+    },
+    {
+      "id": "stmt38",
+      "subject": "justice",
+      "predicate": "has_no",
+      "object": "universal or true definition",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt39",
+      "subject": "biblical examples",
+      "predicate": "may_only_seem_wrong_from",
+      "object": "our perspective of justice",
+      "derivedFrom": "arg31"
+    },
+    {
+      "id": "stmt40",
+      "subject": "Old Testament death penalty",
+      "predicate": "only_applied_to",
+      "object": "those found guilty of violating the law",
+      "derivedFrom": "arg32"
+    },
+    {
+      "id": "stmt41",
+      "subject": "death penalty for gathering sticks on Sabbath (Numbers 15:32-36)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg33"
+    },
+    {
+      "id": "stmt42",
+      "subject": "Old Testament",
+      "predicate": "requires_death_penalty_for",
+      "object": "35 offenses",
+      "derivedFrom": "arg34"
+    },
+    {
+      "id": "stmt43",
+      "subject": "death penalty for priest's daughter becoming a prostitute (Leviticus 21:9)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg35"
+    },
+    {
+      "id": "stmt44",
+      "subject": "death penalty for homosexuality (Leviticus 20:13)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg36"
+    },
+    {
+      "id": "stmt45",
+      "subject": "death penalty for cursing parents (Exodus 21:17, Leviticus 20:9)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg37"
+    },
+    {
+      "id": "stmt46",
+      "subject": "death penalty for consulting mediums (Leviticus 20:6)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg38"
+    },
+    {
+      "id": "stmt47",
+      "subject": "death penalty for sacrificing to other gods (Exodus 22:20)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg39"
+    },
+    {
+      "id": "stmt48",
+      "subject": "death penalty for falsely posing as a virgin for marriage (Deuteronomy 22:13-21)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg40"
+    },
+    {
+      "id": "stmt49",
+      "subject": "death penalty for striking a parent (Exodus 21:15)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg41"
+    },
+    {
+      "id": "stmt50",
+      "subject": "nakah (striking)",
+      "predicate": "very_likely_implies",
+      "object": "the child's attack killed the parents",
+      "derivedFrom": "arg42"
+    },
+    {
+      "id": "stmt51",
+      "subject": "nakah in Genesis 4:15",
+      "predicate": "likely_means",
+      "object": "kill",
+      "derivedFrom": "arg43"
+    },
+    {
+      "id": "stmt52",
+      "subject": "death penalty for adultery (Leviticus 20:10, Deuteronomy 22:22-24)",
+      "predicate": "is",
+      "object": "unjust",
+      "derivedFrom": "arg44"
+    },
+    {
+      "id": "stmt53",
+      "subject": "Bible",
+      "predicate": "is_not",
+      "object": "inerrant",
+      "derivedFrom": "arg45"
+    },
+    {
+      "id": "stmt54",
+      "subject": "passages ordering unjustified killing",
+      "predicate": "may_be",
+      "object": "errors",
+      "derivedFrom": "arg45"
+    },
+    {
+      "id": "stmt55",
+      "subject": "human authors of the Bible",
+      "predicate": "may_have",
+      "object": "wrongly interpreted God's intent",
+      "derivedFrom": "arg46"
+    },
+    {
+      "id": "stmt56",
+      "subject": "Bible passages of God ordering killings",
+      "predicate": "represent",
+      "object": "authors' view of God, not how God actually is",
+      "derivedFrom": "arg47"
+    },
+    {
+      "id": "stmt57",
+      "subject": "if authors manipulated killing passages",
+      "predicate": "implies",
+      "object": "entire Bible is word of authors not God",
+      "derivedFrom": "arg48"
+    },
+    {
+      "id": "stmt58",
+      "subject": "authors manipulating killing passages",
+      "predicate": "implies",
+      "object": "entire text written at their own discretion",
+      "derivedFrom": "arg49"
+    },
+    {
+      "id": "stmt59",
+      "subject": "Biblical inspiration",
+      "predicate": "is_a",
+      "object": "fundamental Christian doctrine",
+      "derivedFrom": "arg50"
+    },
+    {
+      "id": "stmt60",
+      "subject": "all scripture",
+      "predicate": "is",
+      "object": "inspired by God",
+      "derivedFrom": "arg50"
+    },
+    {
+      "id": "stmt61",
+      "subject": "2 Timothy 3:16",
+      "predicate": "calls_all_scripture",
+      "object": "God-breathed",
+      "derivedFrom": "arg51"
+    },
+    {
+      "id": "stmt62",
+      "subject": "God",
+      "predicate": "has_directly_killed",
+      "object": "specific individuals unjustly",
+      "derivedFrom": "arg52"
+    },
+    {
+      "id": "stmt63",
+      "subject": "death of Uzzah (2 Samuel 6:6-7)",
+      "predicate": "was",
+      "object": "unjust",
+      "derivedFrom": "arg53"
+    },
+    {
+      "id": "stmt64",
+      "subject": "death of Nadab and Abihu (Leviticus 10:2)",
+      "predicate": "was",
+      "object": "unjust",
+      "derivedFrom": "arg54"
+    },
+    {
+      "id": "stmt65",
+      "subject": "death of Onan (Genesis 38:10)",
+      "predicate": "was",
+      "object": "unjust",
+      "derivedFrom": "arg55"
+    },
+    {
+      "id": "stmt66",
+      "subject": "death of Lot's wife (Genesis 19:26)",
+      "predicate": "was",
+      "object": "unjust",
+      "derivedFrom": "arg56"
+    },
+    {
+      "id": "stmt67",
+      "subject": "death of Ananias and Sapphira (Acts 5:5,10)",
+      "predicate": "was",
+      "object": "unjust",
+      "derivedFrom": "arg57"
+    },
+    {
+      "id": "stmt68",
+      "subject": "God",
+      "predicate": "has_ordered",
+      "object": "unjust killings in wars",
+      "derivedFrom": "arg58"
+    },
+    {
+      "id": "stmt69",
+      "subject": "destruction of the Amalekites (1 Samuel 15:1-3)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg59"
+    },
+    {
+      "id": "stmt70",
+      "subject": "charam in 1 Samuel 15:3",
+      "predicate": "is_likely",
+      "object": "hyperbolic focused on driving out rather than killing",
+      "derivedFrom": "arg60"
+    },
+    {
+      "id": "stmt71",
+      "subject": "charam in military context",
+      "predicate": "is_likely_hyperbolic_meaning",
+      "object": "driving people out rather than killing all",
+      "derivedFrom": "arg61"
+    },
+    {
+      "id": "stmt72",
+      "subject": "destruction of Sihon and his towns (Deuteronomy 2:32-34)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg62"
+    },
+    {
+      "id": "stmt73",
+      "subject": "charam in Deuteronomy 2:34",
+      "predicate": "is_likely_hyperbolic_meaning",
+      "object": "driving people out rather than killing all",
+      "derivedFrom": "arg63"
+    },
+    {
+      "id": "stmt74",
+      "subject": "siege of Jericho (Joshua 6:21)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg64"
+    },
+    {
+      "id": "stmt75",
+      "subject": "Deuteronomy 7:1-4 and 20:16-18",
+      "predicate": "order_Israelites_to",
+      "object": "destroy other nations",
+      "derivedFrom": "arg65"
+    },
+    {
+      "id": "stmt76",
+      "subject": "these orders",
+      "predicate": "are_examples_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg65"
+    },
+    {
+      "id": "stmt77",
+      "subject": "Joshua's conquest of southern cities (Joshua 10:28-43)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg66"
+    },
+    {
+      "id": "stmt78",
+      "subject": "conquest of Og's army and cities (Deuteronomy 3:3-7)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjust killing",
+      "derivedFrom": "arg67"
+    },
+    {
+      "id": "stmt79",
+      "subject": "destruction of Benjamin by Israel (Judges 20:48)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg68"
+    },
+    {
+      "id": "stmt80",
+      "subject": "destruction of Midianites (Numbers 31:1-24)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg69"
+    },
+    {
+      "id": "stmt81",
+      "subject": "Bible characters unjustly killing",
+      "predicate": "is_an_example_of",
+      "object": "God committing unjust killing",
+      "derivedFrom": "arg70"
+    },
+    {
+      "id": "stmt82",
+      "subject": "Elijah's curse of the boys (2 Kings 2:23-24)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg71"
+    },
+    {
+      "id": "stmt83",
+      "subject": "Elijah's curse",
+      "predicate": "is_an_example_of",
+      "object": "misusing supernatural powers, not God doing wrong",
+      "derivedFrom": "arg72"
+    },
+    {
+      "id": "stmt84",
+      "subject": "Samson's vengeance on Philistines (Judges 15:8,15)",
+      "predicate": "is_an_example_of",
+      "object": "God-responsible unjustified killing",
+      "derivedFrom": "arg73"
+    },
+    {
+      "id": "stmt85",
+      "subject": "God",
+      "predicate": "did_not_necessarily_approve_of",
+      "object": "Samson's actions",
+      "derivedFrom": "arg74"
+    },
+    {
+      "id": "stmt86",
+      "subject": "Philistines",
+      "predicate": "were_not_innocent",
+      "object": "making Samson's killing of them just",
+      "derivedFrom": "arg75"
+    },
+    {
+      "id": "stmt87",
+      "subject": "Philistines (Judges 15:6)",
+      "predicate": "burned_to_death",
+      "object": "Samson's wife and father-in-law",
+      "derivedFrom": "arg76"
+    }
+  ]
+}

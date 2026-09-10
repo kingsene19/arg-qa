@@ -1,0 +1,243 @@
+{
+  "debate_name": "is-chess-960-superior-to-regular-chess-31849",
+  "texts": {
+    "arg1": "Chess 960 is superior to regular chess.",
+    "arg2": "Chess 960 allows for more creative play.",
+    "arg3": "Creativity is not exclusive to Chess 960. Regular chess allows  for creative moves as well.",
+    "arg4": "There are more moves available, allowing for more creative combinations.",
+    "arg5": "It is not suited to beginners, so might seem unwelcoming to budding chess players.",
+    "arg6": "Opening tricks in traditional chess can also be unwelcoming to new players.",
+    "arg7": "New players can quickly learn opening tricks as they continue to play. In Chess 960, they are still left in the dark about possible plays.",
+    "arg8": "Chess 960 is more complex in strategy than regular chess. This may be discouraging to beginners.",
+    "arg9": "The rules for chess 960 are easy .",
+    "arg10": "The application of the rules are the challenge.",
+    "arg11": "This depends heavily on the beginner's game preference.",
+    "arg12": "Some beginners may enjoy a challenge.",
+    "arg13": "Chess 960 makes it challenging for the player to improve on their mistakes.",
+    "arg14": "The chances of a player being presented with the same moves again are low.",
+    "arg15": "Players would still be able to see occasional similar positions.",
+    "arg16": "There isn't a way for players to practice Chess960, while regular chess is predicated on practice.",
+    "arg17": "Chess puzzles would still be a useful way to practice seeing certain patterns.",
+    "arg18": "Chess 960 requires a skill set and focus that makes mistakes obsolete. Thus, it is superior.",
+    "arg19": "Chess 960 allows for a more intellectually engaging game.",
+    "arg20": "The middle part of the game is reported to be unfamiliar  in terms of available moves. This allows the player to rely more on intellect than memory.",
+    "arg21": "Regular chess moves can be memorized. For more experienced players, this can become boring.",
+    "arg22": "Modern regular chess relies  too heavily on computer generation. Players can after awhile recognize these moves.",
+    "arg23": "The appeal of an intellectually engaging game is subject to personal opinion and therefore is not a static reason for superiority.",
+    "arg24": "Some players may enjoy the familiarity regular chess provides.",
+    "arg25": "Some people may prefer a more relaxed playing experience.",
+    "arg26": "What is intellectually engaging for one, may be considered confusing for another.",
+    "arg27": "Playing Chess 960 may improve a player's regular chess skills.",
+    "arg28": "Players will have a more randomized skill set making it easier to spot intricate and maneuver through intricate moves.",
+    "arg29": "This implies that Chess 960 is good for practice, not necessarily that the game itself is superior in nature to regular chess.",
+    "arg30": "Playing regular chess consistently can improve a player's skill. Thus Chess 960 isn't superior, but equal in this regard.",
+    "arg31": "Each Chess 960 game is randomized; concepts such as openings (first few moves of chess) don't exist, which are crucial in regular chess.",
+    "arg32": "Some people watch regular chess to learn openings.",
+    "arg33": "Chess 960 can be used to help learn opening theory.",
+    "arg34": "Chess 960 allows for new positions very early in the game, which is more interesting than previously played positions.",
+    "arg35": "Positions are imbalanced in Chess 960 ; some positions give the white side an advantage compared to classical chess.",
+    "arg36": "Regular chess may improve one's memory.",
+    "arg37": "With the variations of moves available, coupled with practice, regular chess offers its player chances to memorize key plays.",
+    "arg38": "Playing chess can protect against dementia  in senior players.",
+    "arg39": "It is much harder to prepare for randomized chess games.",
+    "arg40": "This challenge is what makes it superior to regular chess; it takes more preparation."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Attack"
+    ],
+    [
+      "arg3",
+      "arg4",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg5",
+      "Attack"
+    ],
+    [
+      "arg5",
+      "arg6",
+      "Attack"
+    ],
+    [
+      "arg6",
+      "arg7",
+      "Attack"
+    ],
+    [
+      "arg5",
+      "arg8",
+      "Support"
+    ],
+    [
+      "arg5",
+      "arg9",
+      "Attack"
+    ],
+    [
+      "arg9",
+      "arg10",
+      "Attack"
+    ],
+    [
+      "arg5",
+      "arg11",
+      "Attack"
+    ],
+    [
+      "arg11",
+      "arg12",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg13",
+      "Attack"
+    ],
+    [
+      "arg13",
+      "arg14",
+      "Support"
+    ],
+    [
+      "arg14",
+      "arg15",
+      "Attack"
+    ],
+    [
+      "arg13",
+      "arg16",
+      "Support"
+    ],
+    [
+      "arg16",
+      "arg17",
+      "Attack"
+    ],
+    [
+      "arg13",
+      "arg18",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg19",
+      "Support"
+    ],
+    [
+      "arg19",
+      "arg20",
+      "Support"
+    ],
+    [
+      "arg19",
+      "arg21",
+      "Support"
+    ],
+    [
+      "arg21",
+      "arg22",
+      "Support"
+    ],
+    [
+      "arg19",
+      "arg23",
+      "Attack"
+    ],
+    [
+      "arg23",
+      "arg24",
+      "Support"
+    ],
+    [
+      "arg23",
+      "arg25",
+      "Support"
+    ],
+    [
+      "arg23",
+      "arg26",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg27",
+      "Support"
+    ],
+    [
+      "arg27",
+      "arg28",
+      "Support"
+    ],
+    [
+      "arg27",
+      "arg29",
+      "Attack"
+    ],
+    [
+      "arg27",
+      "arg30",
+      "Attack"
+    ],
+    [
+      "arg27",
+      "arg31",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg32",
+      "Attack"
+    ],
+    [
+      "arg32",
+      "arg33",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg34",
+      "Support"
+    ],
+    [
+      "arg34",
+      "arg35",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg36",
+      "Attack"
+    ],
+    [
+      "arg36",
+      "arg37",
+      "Support"
+    ],
+    [
+      "arg36",
+      "arg38",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg39",
+      "Attack"
+    ],
+    [
+      "arg39",
+      "arg40",
+      "Attack"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

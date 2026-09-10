@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Argument Graph — Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="vendor/vis-network.min.js"></script>
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+<section id="welcome" class="welcome">
+  <div class="welcome-card">
+    <p class="eyebrow">ArgQA</p>
+    <h1>Hello, welcome to ArgQA!</h1>
+    <p class="intro">Please enter a debate that I can help you explore through its arguments, relationships, and evidence.</p>
+    <div class="start-tabs" role="tablist" aria-label="Choose a debate source">
+      <button id="upload-tab" role="tab" aria-selected="true" aria-controls="upload-option">1. Upload a debate</button>
+      <button id="examples-tab" role="tab" aria-selected="false" aria-controls="examples-option" tabindex="-1">2. Example debates</button>
+    </div>
+    <section id="upload-option" role="tabpanel" aria-labelledby="upload-tab">
+      <h2>Bring your own argument graph</h2>
+      <p>Upload a JSON file. We’ll extract subject–relation–object statements and build your graph before opening the chat.</p>
+      <label class="file-label" for="graph-file">Argument graph (.json)</label>
+      <input id="graph-file" type="file" accept=".json,application/json">
+      <details class="schema-help"><summary>See the JSON format</summary><pre>{
+  "debate_name": "Public transport",
+  "thesis_id": "arg1",
+  "texts": {
+    "arg1": "Cities should invest in public transport.",
+    "arg2": "Public transport reduces traffic congestion."
+  },
+  "relations": [["arg2", "arg1", "Support"]]
+}</pre><p>Use Support or Attack for relations. Up to 100 arguments; maximum file size 10 MB.</p><button class="run ghost" id="download-template">Download example JSON</button></details>
+      <button class="run" id="upload-debate">Extract triples &amp; start chat</button>
+    </section>
+    <section id="examples-option" role="tabpanel" aria-labelledby="examples-tab" hidden>
+      <h2>Explore an example debate</h2><p>These debates already include extracted statements and are ready to explore.</p>
+      <div class="debate-loader">
+        <select id="debate-select" aria-label="Debate"><option value="">Loading debates…</option></select>
+        <button class="run" id="load-debate">Start chat</button>
+      </div>
+    </section>
+    <p id="setup-status" role="status" aria-live="polite"></p>
+    <div class="resume-row"><span>Already started a conversation?</span><button class="run ghost" id="import-welcome">Import chat</button><button class="run ghost" id="back-chat" hidden>Back to chat</button></div>
+  </div>
+</section>
+<input id="chat-file" type="file" accept=".json,application/json" hidden>
+<main class="layout" id="workspace" hidden>
+  <section class="chat-panel" aria-label="Graph chat">
+    <header class="chat-header">
+      <h1>Argument Graph</h1>
+      <div class="chat-actions"><button class="run ghost" id="new-debate">New debate</button><button class="run ghost" id="export-chat">Export chat</button><button class="run ghost" id="import-chat">Import chat</button></div>
+      <p id="chat-status" role="status"></p>
+    </header>
+    <div id="chat-history" role="log" aria-label="Chat messages" aria-live="polite"></div>
+    <div class="composer">
+      <div class="composer-scope">
+        <label for="query-scope">Query from</label>
+        <select id="query-scope">
+          <option value="current" disabled>Latest subgraph</option>
+          <option value="initial" selected>Initial graph</option>
+        </select>
+      </div>
+      <div class="composer-input">
+        <textarea id="natural-language-query" aria-label="Message" rows="2" placeholder="Message…" maxlength="2000"></textarea>
+        <button class="run" id="submit-natural-language-query">Send</button>
+      </div>
+    </div>
+  </section>
+  <section class="graph-panel" aria-label="Graph">
+    <header class="graph-header">
+      <div><p id="debate-title" class="no-debate">No debate loaded</p><span id="graph-state" aria-live="polite">Initial graph</span></div>
+      <button class="run ghost" id="reset-view">Initial graph</button>
+    </header>
+    <div class="canvas-wrap">
+      <div id="network"></div>
+      <p id="graph-error" class="graph-error" role="alert" hidden></p>
+      <div class="detail-block" id="node-detail" hidden>
+        <button id="close-node-detail" aria-label="Close node details">×</button>
+        <h2>Node detail</h2><div id="node-detail-body"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="app.js?v=14"></script>
+</body>
+</html>

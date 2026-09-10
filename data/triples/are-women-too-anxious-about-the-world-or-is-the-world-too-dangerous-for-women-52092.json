@@ -1,0 +1,200 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "world",
+      "predicate": "is_dangerous_for",
+      "object": "everybody",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "men and women",
+      "predicate": "differ_in",
+      "object": "how they deal with danger",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt3",
+      "subject": "women",
+      "predicate": "are_more_likely_to_be",
+      "object": "kidnapped than men",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt4",
+      "subject": "15-20 year olds",
+      "predicate": "are_most_frequent",
+      "object": "kidnapping victims",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt5",
+      "subject": "children",
+      "predicate": "are_more_likely_abducted_by",
+      "object": "their own mothers or female relatives",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt6",
+      "subject": "family abductions by women",
+      "predicate": "represent",
+      "object": "60% of cases",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt7",
+      "subject": "all kidnappings perpetrated by male family members",
+      "predicate": "represent",
+      "object": "64% of cases",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt8",
+      "subject": "sexual assault",
+      "predicate": "is_more_common_among",
+      "object": "women than men",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt9",
+      "subject": "homicide",
+      "predicate": "is_only_one_type_of",
+      "object": "violence people experience",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt10",
+      "subject": "96% of homicide perpetrators",
+      "predicate": "are",
+      "object": "men",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt11",
+      "subject": "women",
+      "predicate": "should_be_perceptive_of",
+      "object": "risk men pose",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt12",
+      "subject": "93% of those who kill others in England and Wales",
+      "predicate": "are",
+      "object": "men",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt13",
+      "subject": "not all men",
+      "predicate": "are",
+      "object": "dangerous",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt14",
+      "subject": "most men",
+      "predicate": "are",
+      "object": "kind and mean well",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt15",
+      "subject": "women",
+      "predicate": "have_no_way_to_distinguish",
+      "object": "safe from dangerous men",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt16",
+      "subject": "women",
+      "predicate": "are_best_protected_by",
+      "object": "wariness of all men",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt17",
+      "subject": "possibility of something bad happening",
+      "predicate": "is_not_a_reason_for",
+      "object": "constant fear or avoidance",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt18",
+      "subject": "fear logic applied consistently",
+      "predicate": "would_mean",
+      "object": "never driving a car for fear of accidents",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt19",
+      "subject": "vast majority of rapes",
+      "predicate": "are_committed_by",
+      "object": "men known to the victim",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt20",
+      "subject": "women",
+      "predicate": "cannot_fully_trust",
+      "object": "even men in their lives",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt21",
+      "subject": "men on average",
+      "predicate": "are_more_likely_to_be_dangerous_to",
+      "object": "a woman than vice versa",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt22",
+      "subject": "women",
+      "predicate": "feel_safe_around",
+      "object": "gay men",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt23",
+      "subject": "women's danger concerns",
+      "predicate": "pertain_exclusively_to",
+      "object": "straight men",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt24",
+      "subject": "97% of women",
+      "predicate": "are_victims_of",
+      "object": "violence",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt25",
+      "subject": "women's precautionary measures",
+      "predicate": "are",
+      "object": "justified",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt26",
+      "subject": "women in developed countries",
+      "predicate": "are_capable_of",
+      "object": "being safe without excessive self-defense measures",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt27",
+      "subject": "men's greater physical strength",
+      "predicate": "makes",
+      "object": "fear of harm pervasive among women globally",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt28",
+      "subject": "women",
+      "predicate": "face",
+      "object": "impossible conflict between being called paranoid vs blamed for harm",
+      "derivedFrom": "arg18"
+    }
+  ]
+}

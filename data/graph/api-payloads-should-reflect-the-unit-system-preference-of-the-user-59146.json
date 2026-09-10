@@ -1,0 +1,171 @@
+{
+  "debate_name": "api-payloads-should-reflect-the-unit-system-preference-of-the-user-59146",
+  "texts": {
+    "arg1": "API response payloads should be converted, server-side, to the unit-system (imperial or metric) selected by the user either through a request parameter or saved preference.",
+    "arg2": "Allows the API to evolve without requiring all clients to update their display code.",
+    "arg3": "Of the elements of a solution, from presentation layer to API to backend system, the presentation layer has the highest pace of change within the enterprise, so it is better to simplify the API to reduce complexity and support stability while allowing the UI handle the formatting and evolve as needed.",
+    "arg4": "Complicates the code of every server endpoint that returns applicable data by forcing them to support a unit-system parameter and forcing them to lookup the user preference and then prioritize and resolve the preference hierarchy.",
+    "arg5": "Complicates and inflates caching because the response must be tailored to the properly resolved user preference.",
+    "arg6": "Adds the burden of clearing cache when the user changes their preference.",
+    "arg7": "Introduces confusion when the client expects a certain response value, but the API returns something different after preferences are resolved.",
+    "arg8": "It is more efficient to test the API than to test every client that consumes the API.",
+    "arg9": "The client still has to apply additional formatting such as degree marks and symbols, so it does not reduce UI development.",
+    "arg10": "The client UI must still be tested. This doesn't eliminate UI testing.",
+    "arg11": "It is easier to test if the UI is formatting the value correctly than to test if the value from the API and the formatting in the client view are properly aligned. For example, if a celsius value is annotated with a \"C\" rather than an \"F\".",
+    "arg12": "Testing the API is more difficult and redundant because each endpoint must be checked for proper implementation as well as for every permutation of the preference hierarchy.",
+    "arg13": "Impacts performance by forcing all values to be transformed regardless of whether the client is using them or not.",
+    "arg14": "Puts undo load on the server for work that can easily be distributed to the compute power of each client.",
+    "arg15": "It is less expensive for the API owner to distribute the unit-system conversion processing to the clients.",
+    "arg16": "It is better for the environment to do all the processing on the server rather than force every client process the unit-system conversion.",
+    "arg17": "The server cannot cache results because each row in the payload must converted on every request which means that as the number of requests increases the server processing power must also scale.",
+    "arg18": "It is unknown whether mutating methods accept values in the unit-system of the resolved user preference or in a documented default unit-system.",
+    "arg19": "Provides consistent omni-channel delivery of the user's preferred format.",
+    "arg20": "Providing a parameterized option to override reveals that context matters and the UI should be in control of this.",
+    "arg21": "The UI is still in control of the display and each UI can still introduce variance through calculations, rounding, etc.",
+    "arg22": "Reduces the effort to a single codebase rather than spreading the work across n-number of client development teams.",
+    "arg23": "It is trivial to create a UI widget to transform values when they are displayed.",
+    "arg24": "The client often may only show a subset of the values, so it is less work to transform only the values being shown.",
+    "arg25": "If this additional work saves time in the long run - for example because it avoids confusion about the unit system on the client side - this may easily be worth it.",
+    "arg26": "Most of the time, the server API is also a composite of micro-services or multiple backend systems with multiple codebases and even multiple teams.",
+    "arg27": "Simplifies integrations from environments that are not robust enough to be able to apply user-preferences to the client view.",
+    "arg28": "Context matters and the integration environment preference may likely need to override the user setting in the source API anyway. A user's preference on their phone may be different than what they want for the whole home on the Alexa."
+  },
+  "relations": [
+    [
+      "arg1",
+      "arg2",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg3",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg4",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg5",
+      "Attack"
+    ],
+    [
+      "arg5",
+      "arg6",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg7",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg8",
+      "Support"
+    ],
+    [
+      "arg8",
+      "arg9",
+      "Attack"
+    ],
+    [
+      "arg8",
+      "arg10",
+      "Attack"
+    ],
+    [
+      "arg8",
+      "arg11",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg12",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg13",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg14",
+      "Attack"
+    ],
+    [
+      "arg14",
+      "arg15",
+      "Support"
+    ],
+    [
+      "arg14",
+      "arg16",
+      "Attack"
+    ],
+    [
+      "arg14",
+      "arg17",
+      "Support"
+    ],
+    [
+      "arg2",
+      "arg18",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg19",
+      "Support"
+    ],
+    [
+      "arg19",
+      "arg20",
+      "Attack"
+    ],
+    [
+      "arg19",
+      "arg21",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg22",
+      "Support"
+    ],
+    [
+      "arg22",
+      "arg23",
+      "Attack"
+    ],
+    [
+      "arg22",
+      "arg24",
+      "Attack"
+    ],
+    [
+      "arg22",
+      "arg25",
+      "Support"
+    ],
+    [
+      "arg22",
+      "arg26",
+      "Attack"
+    ],
+    [
+      "arg2",
+      "arg27",
+      "Support"
+    ],
+    [
+      "arg27",
+      "arg28",
+      "Attack"
+    ]
+  ],
+  "thesis_id": "arg1"
+}

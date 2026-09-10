@@ -1,0 +1,235 @@
+{
+  "statements": [
+    {
+      "id": "stmt1",
+      "subject": "API response payloads",
+      "predicate": "should_be_converted_to",
+      "object": "user's preferred unit system",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt2",
+      "subject": "unit system conversion",
+      "predicate": "should_occur",
+      "object": "server-side",
+      "derivedFrom": "arg1"
+    },
+    {
+      "id": "stmt3",
+      "subject": "server-side conversion",
+      "predicate": "allows",
+      "object": "API to evolve without client updates",
+      "derivedFrom": "arg2"
+    },
+    {
+      "id": "stmt4",
+      "subject": "presentation layer",
+      "predicate": "has",
+      "object": "highest pace of change",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt5",
+      "subject": "UI",
+      "predicate": "should_handle",
+      "object": "formatting and evolve independently",
+      "derivedFrom": "arg3"
+    },
+    {
+      "id": "stmt6",
+      "subject": "server-side unit conversion",
+      "predicate": "complicates",
+      "object": "every server endpoint",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt7",
+      "subject": "endpoints",
+      "predicate": "forced_to_support",
+      "object": "unit-system parameter and preference lookup",
+      "derivedFrom": "arg4"
+    },
+    {
+      "id": "stmt8",
+      "subject": "server-side conversion",
+      "predicate": "complicates_and_inflates",
+      "object": "caching requirements",
+      "derivedFrom": "arg5"
+    },
+    {
+      "id": "stmt9",
+      "subject": "user preference change",
+      "predicate": "requires",
+      "object": "clearing cache",
+      "derivedFrom": "arg6"
+    },
+    {
+      "id": "stmt10",
+      "subject": "server-side conversion",
+      "predicate": "introduces_confusion_when",
+      "object": "client expects different response value",
+      "derivedFrom": "arg7"
+    },
+    {
+      "id": "stmt11",
+      "subject": "testing the API",
+      "predicate": "is_more_efficient_than",
+      "object": "testing every client",
+      "derivedFrom": "arg8"
+    },
+    {
+      "id": "stmt12",
+      "subject": "client",
+      "predicate": "still_must_apply",
+      "object": "degree marks and symbols",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt13",
+      "subject": "server-side conversion",
+      "predicate": "does_not_reduce",
+      "object": "UI development effort",
+      "derivedFrom": "arg9"
+    },
+    {
+      "id": "stmt14",
+      "subject": "client UI",
+      "predicate": "must_still_be",
+      "object": "tested regardless",
+      "derivedFrom": "arg10"
+    },
+    {
+      "id": "stmt15",
+      "subject": "testing UI formatting alignment",
+      "predicate": "is_easier_than",
+      "object": "testing API value and client annotation alignment",
+      "derivedFrom": "arg11"
+    },
+    {
+      "id": "stmt16",
+      "subject": "API testing",
+      "predicate": "is_more_difficult_due_to",
+      "object": "multiple endpoint and preference permutations",
+      "derivedFrom": "arg12"
+    },
+    {
+      "id": "stmt17",
+      "subject": "server-side conversion",
+      "predicate": "impacts_performance_by",
+      "object": "transforming all values regardless of client use",
+      "derivedFrom": "arg13"
+    },
+    {
+      "id": "stmt18",
+      "subject": "server-side conversion",
+      "predicate": "puts_undue_load_on",
+      "object": "server for work clients could handle",
+      "derivedFrom": "arg14"
+    },
+    {
+      "id": "stmt19",
+      "subject": "distributing conversion to clients",
+      "predicate": "is_less_expensive_for",
+      "object": "API owner",
+      "derivedFrom": "arg15"
+    },
+    {
+      "id": "stmt20",
+      "subject": "server-side processing",
+      "predicate": "is_better_for",
+      "object": "the environment than per-client processing",
+      "derivedFrom": "arg16"
+    },
+    {
+      "id": "stmt21",
+      "subject": "server-side conversion",
+      "predicate": "prevents_caching",
+      "object": "because rows must be converted per request",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt22",
+      "subject": "scaling requests",
+      "predicate": "requires",
+      "object": "scaling server processing power",
+      "derivedFrom": "arg17"
+    },
+    {
+      "id": "stmt23",
+      "subject": "mutating methods",
+      "predicate": "have_unknown_behavior_for",
+      "object": "unit system of accepted values",
+      "derivedFrom": "arg18"
+    },
+    {
+      "id": "stmt24",
+      "subject": "server-side conversion",
+      "predicate": "provides",
+      "object": "consistent omni-channel delivery of preferred format",
+      "derivedFrom": "arg19"
+    },
+    {
+      "id": "stmt25",
+      "subject": "parameterized override option",
+      "predicate": "reveals_that",
+      "object": "context matters and UI should control formatting",
+      "derivedFrom": "arg20"
+    },
+    {
+      "id": "stmt26",
+      "subject": "UI",
+      "predicate": "still_controls",
+      "object": "display and can introduce variance through rounding",
+      "derivedFrom": "arg21"
+    },
+    {
+      "id": "stmt27",
+      "subject": "server-side conversion",
+      "predicate": "reduces_effort_to",
+      "object": "single codebase instead of n client teams",
+      "derivedFrom": "arg22"
+    },
+    {
+      "id": "stmt28",
+      "subject": "UI widget for value transformation",
+      "predicate": "is",
+      "object": "trivial to create",
+      "derivedFrom": "arg23"
+    },
+    {
+      "id": "stmt29",
+      "subject": "client",
+      "predicate": "often_shows_only",
+      "object": "subset of values making per-display transform less work",
+      "derivedFrom": "arg24"
+    },
+    {
+      "id": "stmt30",
+      "subject": "additional server work",
+      "predicate": "may_be_worth_it_if",
+      "object": "it avoids unit system confusion on client side",
+      "derivedFrom": "arg25"
+    },
+    {
+      "id": "stmt31",
+      "subject": "server API",
+      "predicate": "is_often_a_composite_of",
+      "object": "multiple micro-services and codebases",
+      "derivedFrom": "arg26"
+    },
+    {
+      "id": "stmt32",
+      "subject": "server-side conversion",
+      "predicate": "simplifies_integrations_from",
+      "object": "environments not robust enough for client-side preferences",
+      "derivedFrom": "arg27"
+    },
+    {
+      "id": "stmt33",
+      "subject": "integration environment preference",
+      "predicate": "may_need_to_override",
+      "object": "user setting in source API",
+      "derivedFrom": "arg28"
+    }
+  ]
+}

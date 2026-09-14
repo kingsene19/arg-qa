@@ -31,6 +31,8 @@ let debateBundle = null;
 let displayedGraph = null;
 let activeDebateId = null;
 let currentSubgraph = null;
+let currentGraphLabel = "Initial graph";
+let graphHistory = new GraphHistory();
 let queryPending = false;
 let responseCount = 0;
 let network = null;
@@ -54,6 +56,7 @@ function wireButtons() {
   document.getElementById("close-node-detail").addEventListener("click", () => {
     document.getElementById("node-detail").hidden = true;
   });
+  document.getElementById("undo-graph").addEventListener("click", () => runNaturalLanguageQuery("undo"));
   document.getElementById("reset-view").addEventListener("click", () => {
     document.getElementById("query-scope").value = "initial";
     showGraphSnapshot(fullGraph, "Initial graph");
@@ -61,7 +64,7 @@ function wireButtons() {
   });
   document.getElementById("query-scope").addEventListener("change", () => {
     const initial = document.getElementById("query-scope").value === "initial";
-    showGraphSnapshot(initial ? fullGraph : currentSubgraph || fullGraph, initial ? "Initial graph" : `Response ${responseCount}`);
+    showGraphSnapshot(initial ? fullGraph : currentSubgraph || fullGraph, initial ? "Initial graph" : currentGraphLabel);
     updateScope();
   });
   document.getElementById("load-debate").addEventListener("click", () => {
@@ -123,6 +126,8 @@ function activateChat(data) {
   messages = [];
   document.getElementById("chat-status").textContent = "";
   currentSubgraph = null;
+  currentGraphLabel = "Initial graph";
+  graphHistory = new GraphHistory();
   responseCount = 0;
   document.getElementById("natural-language-query").value = "";
   document.getElementById("chat-history").replaceChildren();
@@ -150,16 +155,18 @@ function setDebateTitle(name, fallback) {
 }
 function toggleLoading(on) {
   queryPending = on;
-  for (const id of ["submit-natural-language-query", "load-debate", "query-scope", "reset-view", "upload-debate", "import-chat", "import-welcome", "export-chat", "new-debate", "back-chat", "graph-file", "chat-file", "debate-select", "upload-tab", "examples-tab"]) {
+  for (const id of ["submit-natural-language-query", "load-debate", "query-scope", "reset-view", "undo-graph", "upload-debate", "import-chat", "import-welcome", "export-chat", "new-debate", "back-chat", "graph-file", "chat-file", "debate-select", "upload-tab", "examples-tab"]) {
     document.getElementById(id).disabled = on;
   }
   document.getElementById("submit-natural-language-query").textContent = on ? "…" : "Send";
   document.getElementById("chat-history").setAttribute("aria-busy", String(on));
+  updateScope();
 }
 
 function updateScope() {
   const scope = document.getElementById("query-scope");
   scope.options[0].disabled = currentSubgraph === null;
+  document.getElementById("undo-graph").disabled = queryPending || !graphHistory.previous();
 }
 
 function showGraphSnapshot(graph, label) {
@@ -193,39 +200,71 @@ function appendMessage(role, text, data = null, validateOnly = false) {
     view.setAttribute("aria-label", `View graph for response ${number}`);
     view.addEventListener("click", () => showGraphSnapshot(snapshot, `Response ${number}`));
     item.appendChild(view);
+    const resume = document.createElement("button");
+    resume.className = "view-graph";
+    resume.textContent = "Continue from this graph";
+    resume.addEventListener("click", () => {
+      if (queryPending) return;
+      const useCurrent = document.getElementById("query-scope").value === "current" && currentSubgraph !== null;
+      graphHistory.push(useCurrent ? currentSubgraph.nodes.map(node => node.id) : null,
+                        useCurrent ? currentGraphLabel : "Initial graph");
+      currentSubgraph = structuredClone(snapshot);
+      currentGraphLabel = `Response ${number}`;
+      document.getElementById("query-scope").value = "current";
+      showGraphSnapshot(currentSubgraph, currentGraphLabel);
+      updateScope();
+      appendMessage("assistant", `Continuing from response ${number}'s graph.`);
+    });
+    item.appendChild(resume);
   }
-  if (data?.node_ids?.length) item.appendChild(evidence);
+  if (data?.node_ids?.length || data?.details?.natural_language) item.appendChild(evidence);
   setAnswer(text, data, body, meta);
   if (validateOnly) return;
   document.getElementById("chat-history").appendChild(item);
   item.scrollIntoView({ block: "nearest" });
 }
 
-async function runNaturalLanguageQuery() {
+async function runNaturalLanguageQuery(action = "query") {
+  action = action === "undo" ? "undo" : "query";
   if (queryPending || !activeDebateId) return;
   const input = document.getElementById("natural-language-query");
-  const question = input.value.trim();
+  const question = action === "undo" ? "Go back to the previous graph." : input.value.trim();
+  if (action === "undo" && !graphHistory.previous()) return;
   if (!question) { input.focus(); return; }
   const useCurrent = document.getElementById("query-scope").value === "current" && currentSubgraph !== null;
   const contextNodes = useCurrent ? currentSubgraph.nodes.map(node => node.id) : null;
+  const previous = graphHistory.previous();
+  const previousNodes = previous ? (previous.node_ids ?? fullGraph.nodes.map(node => node.id)) : null;
+  const history = messages.slice(-12).map(message => ({role: message.role, text: (message.data?.details?.natural_language?.computed_answer || message.text).slice(0, 8000)}));
   appendMessage("user", question);
   toggleLoading(true);
   try {
     const r = await fetch(`${API_BASE}/api/query/natural-language`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, debate_id: activeDebateId, context_node_ids: contextNodes }),
+      body: JSON.stringify({ question, debate_id: activeDebateId, context_node_ids: contextNodes,
+        previous_node_ids: previousNodes, history, action }),
     });
     const data = await r.json();
     if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Question failed. Please try again.");
     appendMessage("assistant", data.answer_text || "The backend returned a response.", data);
-    input.value = "";
+    if (action !== "undo") input.value = "";
     if (data.subgraph && data.details?.natural_language?.interpretation?.family !== "unmatched") {
-      currentSubgraph = data.subgraph;
-      document.getElementById("query-scope").value = "current";
-      showGraphSnapshot(currentSubgraph, `Response ${responseCount}`);
-      if (!currentSubgraph.nodes.length) {
-        appendMessage("assistant", "This result is empty. Choose Initial graph to explore again.");
+      if (data.details?.action === "undo") {
+        const restored = graphHistory.pop();
+        currentSubgraph = restored.node_ids === null ? null : data.subgraph;
+        currentGraphLabel = restored.label;
+        document.getElementById("query-scope").value = restored.node_ids === null ? "initial" : "current";
+        showGraphSnapshot(data.subgraph, `Restored · ${currentGraphLabel}`);
+      } else {
+        graphHistory.push(contextNodes, useCurrent ? currentGraphLabel : "Initial graph");
+        currentSubgraph = data.subgraph;
+        currentGraphLabel = `Response ${responseCount}`;
+        document.getElementById("query-scope").value = "current";
+        showGraphSnapshot(currentSubgraph, currentGraphLabel);
+      }
+      if (currentSubgraph && !currentSubgraph.nodes.length) {
+        appendMessage("assistant", "This result is empty. Go back to the previous graph, or choose Initial graph to explore again.");
       }
       updateScope();
     }
@@ -242,6 +281,22 @@ function setAnswer(text, data, body, meta) {
   meta.innerHTML = "";
   if (!data) return;
 
+  if (data.details?.natural_language?.computed_answer) {
+    const computed = document.createElement("p");
+    computed.textContent = data.details.natural_language.computed_answer;
+    meta.appendChild(computed);
+  }
+  if (data.details?.solver) {
+    const solver = document.createElement("p");
+    solver.textContent = `Extensions computed by ${data.details.solver.backend}.`;
+    meta.appendChild(solver);
+  }
+  if (data.details?.extensions_full) {
+    const extensions = document.createElement("pre");
+    extensions.textContent = JSON.stringify(data.details.extensions_full, null, 2);
+    extensions.style.whiteSpace = "pre-wrap";
+    meta.appendChild(extensions);
+  }
   if (data.details?.triple_evidence) {
     appendTripleEvidence(meta, data.details);
   }
@@ -656,7 +711,7 @@ function wireSetup() {
   document.getElementById("export-chat").addEventListener("click", () => {
     if (queryPending || !debateBundle) return;
     downloadJSON({format: "argument-graph-chat", version: 1, exported_at: new Date().toISOString(),
-      bundle: debateBundle, messages, current_node_ids: currentSubgraph?.nodes.map(node => node.id) ?? null,
+      bundle: debateBundle, messages, graph_versions: graphHistory.export(), current_graph_label: currentGraphLabel, current_node_ids: currentSubgraph?.nodes.map(node => node.id) ?? null,
       scope: document.getElementById("query-scope").value,
       displayed: displayedGraph ? {node_ids: displayedGraph.graph.nodes.map(node => node.id), label: displayedGraph.label} : null,
       draft: document.getElementById("natural-language-query").value,
@@ -695,6 +750,8 @@ function validateChat(chat) {
       !["initial", "current"].includes(chat.scope) || typeof chat.draft !== "string" || chat.draft.length > 2000) {
     throw new Error("This is not a supported chat export (version 1).");
   }
+  new GraphHistory().restore(chat.graph_versions || []);
+  if (chat.current_graph_label !== undefined && (typeof chat.current_graph_label !== "string" || chat.current_graph_label.length > 200)) throw new Error("Invalid current graph label.");
   const graphInput = chat.bundle.argument_graph;
   if (!graphInput?.texts || !Array.isArray(chat.bundle.statements)) throw new Error("The saved debate is missing.");
   const idList = value => Array.isArray(value) && value.every(id => typeof id === "string");
@@ -725,9 +782,10 @@ async function importChat(event) {
     status.textContent = "Checking and restoring your chat…";
     const chat = await readJSON(event.target.files[0]);
     validateChat(chat);
-    const references = [...(chat.current_node_ids || []), ...(chat.displayed?.node_ids || [])];
+    const references = [...(chat.current_node_ids || []), ...(chat.displayed?.node_ids || []),
+      ...(chat.graph_versions || []).flatMap(version => version.node_ids || [])];
     for (const message of chat.messages) if (message.data) references.push(...message.data.node_ids, ...message.data.subgraph.nodes.map(node => node.id), ...message.data.subgraph.edges.flatMap(edge => [edge.from, edge.to]));
-    const data = await apiJSON("/api/debates/restore", {bundle: chat.bundle, node_ids: references});
+    const data = await apiJSON("/api/debates/restore", {bundle: chat.bundle, node_ids: [...new Set(references)]});
     activateChat(data);
     messages = []; responseCount = 0;
     document.getElementById("chat-history").replaceChildren();
@@ -738,6 +796,8 @@ async function importChat(event) {
         edges: fullGraph.edges.filter(edge => selected.has(edge.from) && selected.has(edge.to))};
     }
     currentSubgraph = chat.current_node_ids === null ? null : snapshot(chat.current_node_ids);
+    currentGraphLabel = chat.current_graph_label || `Response ${responseCount}`;
+    graphHistory.restore(chat.graph_versions || []);
     document.getElementById("query-scope").value = chat.scope;
     document.getElementById("natural-language-query").value = chat.draft;
     updateScope();

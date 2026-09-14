@@ -64,7 +64,7 @@
         </select>
       </div>
       <div class="composer-input">
-        <textarea id="natural-language-query" aria-label="Message" rows="2" placeholder="Message…" maxlength="2000"></textarea>
+        <textarea id="natural-language-query" aria-label="Message" rows="2" placeholder="Ask about this graph, or say ‘that wasn’t what I wanted’…" maxlength="2000"></textarea>
         <button class="run" id="submit-natural-language-query">Send</button>
       </div>
     </div>
@@ -72,6 +72,7 @@
   <section class="graph-panel" aria-label="Graph">
     <header class="graph-header">
       <div><p id="debate-title" class="no-debate">No debate loaded</p><span id="graph-state" aria-live="polite">Initial graph</span></div>
+      <button class="run ghost" id="undo-graph" disabled>Previous graph</button>
       <button class="run ghost" id="reset-view">Initial graph</button>
     </header>
     <div class="canvas-wrap">
@@ -84,6 +85,7 @@
     </div>
   </section>
 </main>
-<script src="app.js?v=14"></script>
+<script src="graph-history.js?v=1"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

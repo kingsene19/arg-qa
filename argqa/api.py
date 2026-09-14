@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Query
@@ -18,8 +18,14 @@ from .uploads import DebateBundle, UploadRequest, extract
 from .loader import DebateLoader
 from .natural_language import NaturalLanguageInterpreter
 from .query_engine import QueryEngine
+from .solver import SolverError, backend_info
+from .llm_interpreter import InterpreterError
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False, interpolate=False)
+
+# Compatibility with the original local Groq configuration (never expose the key).
+if not os.environ.get("GROQ_API_KEY") and os.environ.get("KEY", "").startswith("gsk_"):
+    os.environ["GROQ_API_KEY"] = os.environ["KEY"]
 
 DATA_DIR = os.environ.get("AAG_DATA_DIR", os.path.join(os.path.dirname(__file__), "..", "data"))
 
@@ -31,6 +37,12 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.exception_handler(InterpreterError)
+@app.exception_handler(SolverError)
+async def solver_error(request, error):
+    return JSONResponse(status_code=503, content={"detail": str(error)})
+
 
 @app.exception_handler(RequestValidationError)
 async def validation_error(request, error):
@@ -45,12 +57,20 @@ loader = DebateLoader(DATA_DIR)
 _state = {"debate_id": None, "graph": None, "engine": None}
 
 
+class ConversationMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str = Field(max_length=8_000)
+
+
 class NaturalLanguageQuery(BaseModel):
 
 
     question: str = Field(min_length=1, max_length=2_000)
     debate_id: Optional[str] = None
     context_node_ids: Optional[list[str]] = Field(default=None, max_length=100_000)
+    previous_node_ids: Optional[list[str]] = Field(default=None, max_length=100_000)
+    history: list[ConversationMessage] = Field(default_factory=list, max_length=12)
+    action: Literal["query", "undo"] = "query"
 
 
 class RPGQCrossLayerQuery(BaseModel):
@@ -58,7 +78,7 @@ class RPGQCrossLayerQuery(BaseModel):
 
     topic: str = Field(min_length=1, max_length=500)
     evidence: str = Field(min_length=1, max_length=500)
-    semantics: str = Field(default="preferred", pattern="^(grounded|preferred|complete|stable|acceptable)$")
+    semantics: str = Field(default="preferred", pattern="^(grounded|preferred|complete|stable|ideal|acceptable)$")
     mode: str = Field(default="credulous", pattern="^(credulous|skeptical)$")
     shared_entity_hops: int = Field(default=1, ge=0, le=3)
     evidence_slot: str = Field(default="subject", pattern="^(subject|predicate|object)$")
@@ -187,9 +207,11 @@ def cross(
 def natural_language_query(payload: NaturalLanguageQuery):
 
     engine = get_engine()
+    full_engine = engine
+    debate_id = _state["debate_id"]
     if not payload.question.strip():
         raise HTTPException(status_code=422, detail="Ask a question first.")
-    if payload.context_node_ids is not None and payload.debate_id is None:
+    if (payload.context_node_ids is not None or payload.previous_node_ids is not None) and payload.debate_id is None:
         raise HTTPException(status_code=422, detail="A subgraph context requires a debate_id.")
     if payload.debate_id is not None and payload.debate_id != _state["debate_id"]:
         raise HTTPException(status_code=409, detail="The active debate changed. Reload your debate before continuing.")
@@ -198,9 +220,27 @@ def natural_language_query(payload: NaturalLanguageQuery):
             engine = QueryEngine(engine.graph.induced_subgraph(payload.context_node_ids))
         except ValueError as error:
             raise HTTPException(status_code=422, detail=str(error))
-    result = NaturalLanguageInterpreter(engine).answer(payload.question)
+    previous_engine = None
+    if payload.previous_node_ids is not None:
+        try:
+            previous_engine = QueryEngine(full_engine.graph.induced_subgraph(payload.previous_node_ids))
+        except ValueError as error:
+            raise HTTPException(status_code=422, detail=str(error))
+    if payload.action == "undo":
+        if previous_engine is None:
+            raise HTTPException(status_code=409, detail="There is no previous graph to restore.")
+        from .query_engine import QueryResult
+        result = QueryResult(query="restore_previous_graph", answer_text="Restored the previous graph.",
+                             node_ids=list(previous_engine.graph.g), details={"action": "undo"})
+    else:
+        result = NaturalLanguageInterpreter(
+            engine, previous_engine, [message.model_dump() for message in payload.history],
+            scope="initial" if payload.context_node_ids is None else "subgraph"
+        ).answer(payload.question)
+    if debate_id != _state["debate_id"]:
+        raise HTTPException(status_code=409, detail="The active debate changed. Reload before continuing.")
     return {
-        **result.to_dict(), "subgraph": engine.graph.to_vis_json(result.node_ids),
+        **result.to_dict(), "subgraph": full_engine.graph.to_vis_json(result.node_ids),
         "context": {"debate_id": _state["debate_id"],
                     "scope": "initial" if payload.context_node_ids is None else "subgraph",
                     "input_node_count": len(engine.graph.g)},
@@ -250,7 +290,7 @@ def _activate_bundle(bundle: DebateBundle):
 
 @app.get("/api/extraction/status")
 def extraction_status():
-    return {"available": bool(os.environ.get("KEY"))}
+    return {"available": bool(os.environ.get("GROQ_API_KEY"))}
 
 
 @app.post("/api/debates/upload")
@@ -288,6 +328,14 @@ def active_bundle(debate_id: str):
     }, "statements": [{"id": key, "subject": node["subject"], "predicate": node["predicate"],
                         "object": node["object"], "derivedFrom": node["derived_from"]}
                        for key, node in graph.g.nodes(data=True) if node.get("layer") == "triple"]}
+
+
+@app.get("/api/services")
+def services():
+    return {"interpreter": {"provider": os.environ.get("ARGQA_INTERPRETER", "groq"),
+                            "configured": bool(os.environ.get("GROQ_API_KEY")),
+                            "model": os.environ.get("GROQ_QUERY_MODEL", "openai/gpt-oss-120b")},
+            "solver": backend_info()}
 
 
 @app.get("/api/health")

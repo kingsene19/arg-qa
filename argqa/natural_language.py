@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 from typing import Dict, Iterable, List, Optional, Tuple
@@ -8,7 +9,7 @@ from .query_engine import QueryEngine, QueryResult
 from .text_utils import norm_entity
 
 
-SEMANTICS = ("grounded", "preferred", "complete", "stable", "acceptable")
+SEMANTICS = ("grounded", "preferred", "complete", "stable", "ideal", "acceptable")
 
 CATEGORY_PATTERNS: Tuple[Tuple[str, str], ...] = (
     ("prohibition", r"\b(?:prohibition|prohibitions|forbidden|cannot|can't|may not)\b"),
@@ -64,7 +65,7 @@ class Interpretation:
         }
 
 
-class NaturalLanguageInterpreter:
+class DeterministicInterpreter:
 
 
     def __init__(self, engine: QueryEngine):
@@ -542,3 +543,18 @@ class NaturalLanguageInterpreter:
         return bool(re.search(
             r"\b(?:what does|tell me about|explain|describe|meaning of|what is|define)\b", question
         ))
+
+
+class NaturalLanguageInterpreter:
+    """Groq is the default; deterministic parsing is an explicit offline option."""
+    def __init__(self, engine, previous_engine=None, history=None, scope="initial"):
+        self.engine = engine
+        self.previous_engine = previous_engine
+        self.history = history
+        self.scope = scope
+
+    def answer(self, question):
+        if os.environ.get("ARGQA_INTERPRETER", "groq") == "deterministic":
+            return DeterministicInterpreter(self.engine).answer(question)
+        from .llm_interpreter import GroqInterpreter
+        return GroqInterpreter(self.engine, self.previous_engine, self.history, scope=self.scope).answer(question)

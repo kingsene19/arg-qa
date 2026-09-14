@@ -14,6 +14,7 @@ from .graph_model import (
 from .predicates import ALL_CATEGORIES
 from .rpgq import EdgeStep, NodeCondition, PathConstraint, RPGQEvaluator, RPGQQuery, RegularPath, property_contains
 from .semantics import DungAF
+from .solver import backend_info
 from .text_utils import norm_entity
 
 
@@ -446,12 +447,14 @@ class QueryEngine:
         semantics = semantics.lower()
         if semantics == "grounded":
             return sorted(self.af.grounded_extension())
+        if semantics == "ideal":
+            return sorted(self.af.ideal_extension())
         if semantics in {"preferred", "acceptable"}:
             return sorted(self.af.acceptable_arguments(mode))
         if semantics == "complete":
-            return sorted({argument for extension in self.af.complete_extensions() for argument in extension})
+            return self._extension_arguments(self.af.complete_extensions(), mode)
         if semantics == "stable":
-            return sorted({argument for extension in self.af.stable_extensions() for argument in extension})
+            return self._extension_arguments(self.af.stable_extensions(), mode)
         raise ValueError(f"Unknown semantics '{semantics}'.")
 
     def _property_graph_matching_slots(self, triple_id: str, entity: str) -> List[str]:
@@ -626,9 +629,20 @@ class QueryEngine:
 
     
 
+    @staticmethod
+    def _extension_arguments(extensions, mode):
+        if not extensions:
+            return []
+        if mode == "skeptical":
+            return sorted(set(extensions[0]).intersection(*extensions[1:]))
+        return sorted(set().union(*extensions))
+
     def semantics_query(self, semantics: str, mode: str = "credulous") -> QueryResult:
         semantics = semantics.lower()
-        if semantics == "grounded":
+        if semantics == "ideal":
+            args = sorted(self.af.ideal_extension())
+            text = f"The ideal extension contains {len(args)} argument(s)."
+        elif semantics == "grounded":
             args = sorted(self.af.grounded_extension())
             text = f"The grounded extension contains {len(args)} argument(s)."
         elif semantics == "preferred":
@@ -639,12 +653,12 @@ class QueryEngine:
                     f"({mode}) contains {len(args)} argument(s).")
         elif semantics == "complete":
             exts = self.af.complete_extensions()
-            args = sorted({a for s in exts for a in s})
-            text = f"There are {len(exts)} complete extension(s), covering {len(args)} distinct argument(s)."
+            args = self._extension_arguments(exts, mode)
+            text = f"There are {len(exts)} complete extension(s), {len(args)} argument(s) are selected ({mode})."
         elif semantics == "stable":
             exts = self.af.stable_extensions()
-            args = sorted({a for s in exts for a in s})
-            text = f"There are {len(exts)} stable extension(s), covering {len(args)} distinct argument(s)."
+            args = self._extension_arguments(exts, mode)
+            text = f"There are {len(exts)} stable extension(s), {len(args)} argument(s) are selected ({mode})."
         elif semantics == "acceptable":
             args = sorted(self.af.acceptable_arguments(mode))
             text = f"{len(args)} argument(s) are {mode}ly acceptable (in {'some' if mode=='credulous' else 'every'} preferred extension)."
@@ -665,7 +679,14 @@ class QueryEngine:
             details={
                 "semantics": semantics, "mode": mode,
                 "arguments": args, "triples": triples,
-                "extensions_full": self.af.summary(),
+                "extensions_full": {
+                    ("preferred_extensions" if semantics == "acceptable" else
+                     f"{semantics}_extension" if semantics in {"grounded", "ideal"} else
+                     f"{semantics}_extensions"):
+                    args if semantics in {"grounded", "ideal"} else
+                    [sorted(ext) for ext in (self.af.preferred_extensions() if semantics == "acceptable" else exts)]
+                },
+                "solver": backend_info(),
             },
         )
 

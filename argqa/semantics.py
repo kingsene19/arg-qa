@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import os
 from itertools import product
 from typing import Dict, FrozenSet, Iterable, List, Set
 
 from .graph_model import EDGE_ATTACK, LayeredArgumentGraph
+from .solver import solve
 
 
 class SemanticsTooComplexError(RuntimeError):
@@ -63,6 +65,9 @@ class DungAF:
     
 
     def grounded_extension(self) -> FrozenSet[str]:
+        if os.environ.get("ARGQA_SEMANTICS_BACKEND", "solver") != "python":
+            return solve(self.args, self.attackers, "SE-GR")[0]
+
         s: Set[str] = set()
         changed = True
         while changed:
@@ -118,7 +123,7 @@ class DungAF:
 
             backtrack(idx + 1, current)
 
-            if all(not self.attacks(a, m) and not self.attacks(m, a) for m in current):
+            if not self.attacks(a, a) and all(not self.attacks(a, m) and not self.attacks(m, a) for m in current):
                 current.add(a)
                 backtrack(idx + 1, current)
                 current.remove(a)
@@ -183,14 +188,23 @@ class DungAF:
             )
 
     def complete_extensions(self) -> List[FrozenSet[str]]:
+        if os.environ.get("ARGQA_SEMANTICS_BACKEND", "solver") != "python":
+            return solve(self.args, self.attackers, "EE-CO")
+
         groups = [self._complete_extensions_for(component) for component in self._attack_components()]
         return self._combine_extensions(groups, "complete")
 
     def preferred_extensions(self) -> List[FrozenSet[str]]:
+        if os.environ.get("ARGQA_SEMANTICS_BACKEND", "solver") != "python":
+            return solve(self.args, self.attackers, "EE-PR")
+
         groups = [self._preferred_extensions_for(component) for component in self._attack_components()]
         return self._combine_extensions(groups, "preferred")
 
     def stable_extensions(self) -> List[FrozenSet[str]]:
+        if os.environ.get("ARGQA_SEMANTICS_BACKEND", "solver") != "python":
+            return solve(self.args, self.attackers, "EE-ST")
+
         groups = [self._stable_extensions_for(component) for component in self._attack_components()]
         if any(not group for group in groups):
             return []
@@ -198,6 +212,15 @@ class DungAF:
 
 
     
+
+    def ideal_extension(self) -> FrozenSet[str]:
+        if os.environ.get("ARGQA_SEMANTICS_BACKEND", "solver") != "python":
+            return solve(self.args, self.attackers, "SE-ID")[0]
+        intersection = set(self.acceptable_arguments("skeptical"))
+        self._ensure_component_is_enumerable(sorted(intersection))
+        candidates = [frozenset(s) for s in self._conflict_free_sets(sorted(intersection))
+                      if self.is_admissible(s)]
+        return max(candidates, key=len)
 
     def acceptable_arguments(self, mode: str = "credulous") -> FrozenSet[str]:
 
@@ -235,6 +258,7 @@ class DungAF:
         stable = self.stable_extensions()
         return {
             "grounded_extension": sorted(grounded),
+            "ideal_extension": sorted(self.ideal_extension()),
             "complete_extensions": [sorted(s) for s in complete],
             "preferred_extensions": [sorted(s) for s in preferred],
             "stable_extensions": [sorted(s) for s in stable],

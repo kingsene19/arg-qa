@@ -2,6 +2,12 @@
 set -e
 cd "$(dirname "$0")"
 
+if [ "${1:-}" != "--local" ]; then
+  exec docker compose up --build
+fi
+shift
+
+
 for port in 8000 5500; do
   if command -v lsof >/dev/null && lsof -nP -iTCP:"$port" -sTCP:LISTEN -t >/dev/null 2>&1; then
     echo "Port $port is already in use. Stop the existing app with Ctrl+C in its terminal, then run ./run.sh again." >&2

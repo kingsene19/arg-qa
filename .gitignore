@@ -21,3 +21,10 @@ demo_paper/
 docker*
 *.yaml
 *.runtime.txt
+Dockerfile
+Dockerfile.solver
+Dockerfile.render
+.dockerignore
+compose.yaml
+requirements.runtime.txt
+.env.example

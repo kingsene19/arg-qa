@@ -21,9 +21,9 @@ const EDGE_COLORS = {
   Support: "#7bbf6a",
   Attack: "#c96a5c",
   contains: "#8a93a3",
-  co_reference: "#fffff",
-  has_subject: "#fffff",
-  has_object: "#fffff",
+  co_reference: "#ffffff",
+  has_subject: "#ffffff",
+  has_object: "#ffffff",
   SELECTS: "#e3ab5c",
 };
 

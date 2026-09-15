@@ -75,7 +75,42 @@
       <button class="run ghost" id="undo-graph" disabled>Previous graph</button>
       <button class="run ghost" id="reset-view">Initial graph</button>
     </header>
-    <div class="graph-key"><span class="thesis-key">■ Thesis</span><span class="argument-key">■ Argument</span> · Tree branches descend from their root; arrows show relation direction.</div>
+    <details class="graph-key" open>
+      <summary>Graph legend</summary>
+      <div class="legend-content">
+        <div class="legend-group">
+          <h3>Nodes</h3>
+          <ul>
+            <li><i class="legend-node box" style="--key-color:#86b9f5" aria-hidden="true"></i>Thesis · main claim</li>
+            <li><i class="legend-node box" style="--key-color:#e3ab5c" aria-hidden="true"></i>Argument</li>
+            <li><i class="legend-node diamond" style="--key-color:#ffffff" aria-hidden="true"></i>Entity · shared concept</li>
+          </ul>
+        </div>
+        <div class="legend-group">
+          <h3>Statements · color by claim category</h3>
+          <ul>
+            <li><i class="legend-node" style="--key-color:#c96a5c" aria-hidden="true"></i>Prohibition</li>
+            <li><i class="legend-node" style="--key-color:#7bbf6a" aria-hidden="true"></i>Permission</li>
+            <li><i class="legend-node" style="--key-color:#5aa79b" aria-hidden="true"></i>Definition</li>
+            <li><i class="legend-node" style="--key-color:#e3ab5c" aria-hidden="true"></i>Causal claim</li>
+            <li><i class="legend-node" style="--key-color:#6367a3" aria-hidden="true"></i>Attribution</li>
+            <li><i class="legend-node" style="--key-color:#6b7686" aria-hidden="true"></i>Other</li>
+          </ul>
+        </div>
+        <div class="legend-group">
+          <h3>Relationships</h3>
+          <ul>
+            <li><i class="legend-edge" style="--key-color:#7bbf6a" aria-hidden="true"></i>Supports → argument</li>
+            <li><i class="legend-edge" style="--key-color:#c96a5c" aria-hidden="true"></i>Attacks → argument</li>
+            <li><i class="legend-edge dashed" style="--key-color:#8a93a3" aria-hidden="true"></i>Argument → extracted statement</li>
+            <li><i class="legend-edge dotted undirected" style="--key-color:#ffffff" aria-hidden="true"></i>Shared entity between statements</li>
+            <li><i class="legend-edge dashed" style="--key-color:#ffffff" aria-hidden="true"></i>Statement → subject / object entity</li>
+            <li><i class="legend-edge" style="--key-color:#e3ab5c" aria-hidden="true"></i>Selects → query match</li>
+          </ul>
+        </div>
+        <p class="legend-note">Tree-shaped argument graphs descend from their root, with the thesis at the top of its tree. Arrows show relationship direction; supports and attacks point toward the argument they address. Click a node to inspect it.</p>
+      </div>
+    </details>
     <div class="canvas-wrap">
       <div id="network"></div>
       <p id="graph-error" class="graph-error" role="alert" hidden></p>
@@ -87,6 +122,6 @@
   </section>
 </main>
 <script src="graph-history.js?v=1"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

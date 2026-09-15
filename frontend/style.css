@@ -238,3 +238,11 @@ button:disabled, select:disabled { opacity:.55; cursor:wait; }
 
 .welcome { height:100dvh; overflow-y:auto; }
 .welcome input:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+
+.query-planning pre, .query-planning p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.query-planning ol { padding-left: 24px; }
+.query-planning li { margin: 12px 0; }
+.query-planning h3 { font-size: 12px; }
+.graph-key { padding: 8px 16px; color: var(--text-lo); font-size: 11px; }
+.graph-key .thesis-key { color: #86b9f5; }
+.graph-key .argument-key { color: var(--amber); margin-left: 14px; }

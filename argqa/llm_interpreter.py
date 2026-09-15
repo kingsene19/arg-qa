@@ -135,8 +135,6 @@ class GroqInterpreter:
         selected = None
         clarification = None
         trace = []
-        # This is an actual MCP client session (initialize, tools/list, tools/call),
-        # not merely a list of functions labeled as MCP.
         async with create_connected_server_and_client_session(query_tools.server) as session:
             listed = await session.list_tools()
             schemas = {tool.name: tool.inputSchema for tool in listed.tools}
@@ -176,7 +174,6 @@ class GroqInterpreter:
                     trace.append({"name": name, "arguments": parameters, "is_error": bool(reply.isError)})
                     if reply.isError:
                         error_text = " ".join(block.text for block in reply.content if block.type == "text")
-                        # A solver outage should not be 'repaired' by a different query.
                         if "mu-toksia" in error_text or "solver" in error_text.lower():
                             raise InterpreterError("The extension solver could not complete this query. Check the solver service and retry.")
                         raise ValueError(error_text[:1000])

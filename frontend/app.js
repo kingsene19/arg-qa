@@ -4,6 +4,7 @@ const API_BASE = window.AAG_API_BASE ?? (window.location.port === "5500"
 
 const COLORS = {
   arg:       { bg: "#e3ab5c", border: "#a9824c", font: "#1d1204" },
+  thesis:    { bg: "#86b9f5", border: "#4386d1", font: "#10243e" },
   argDim:    { bg: "#4a4530", border: "#3a3628", font: "#8a8677" },
   entity:    { bg: "#ffffff", border: "#ffffff", font: "#ffffff" },
 };
@@ -218,10 +219,59 @@ function appendMessage(role, text, data = null, validateOnly = false) {
     item.appendChild(resume);
   }
   if (data?.node_ids?.length || data?.details?.natural_language) item.appendChild(evidence);
+  appendPlanning(item, data);
   setAnswer(text, data, body, meta);
   if (validateOnly) return;
   document.getElementById("chat-history").appendChild(item);
   item.scrollIntoView({ block: "nearest" });
+}
+
+function appendPlanning(item, data) {
+  const nl = data?.details?.natural_language;
+  if (!nl) return;
+  const panel = document.createElement("details");
+  panel.className = "query-planning";
+  const summary = document.createElement("summary");
+  summary.textContent = "View planning";
+  const content = document.createElement("div");
+  content.className = "answer-meta";
+  const add = (label, value) => {
+    const row = document.createElement("p");
+    const heading = document.createElement("strong");
+    heading.textContent = `${label}: `;
+    row.append(heading, document.createTextNode(value));
+    content.appendChild(row);
+  };
+  add("Question", nl.question || "Not recorded");
+  add("Scope", data.context?.scope === "initial" ? "Initial debate graph" :
+    data.context?.scope === "subgraph" ? "Selected subgraph" : "Not recorded in this response");
+  const interpretation = nl.interpretation || {};
+  add("Interpreted query", interpretation.family || "Not recorded");
+  const parameters = {...interpretation};
+  delete parameters.family;
+  if (Object.keys(parameters).length) add("Constraints", JSON.stringify(parameters, null, 2));
+  const calls = nl.tool_calls;
+  if (Array.isArray(calls) && calls.length) {
+    add("Plan", "Interpret the question using the selected graph and conversation context → validate the selected tool and parameters → execute the graph query → summarize its evidence. One graph query is selected; failed calls may be retried.");
+    const heading = document.createElement("h3");
+    heading.textContent = "Tool calls · execution order";
+    content.appendChild(heading);
+    const list = document.createElement("ol");
+    calls.forEach(call => {
+      const step = document.createElement("li");
+      const name = document.createElement("strong");
+      name.textContent = `${call.name} · ${call.is_error ? "Failed" : "Completed"}`;
+      const args = document.createElement("pre");
+      args.textContent = JSON.stringify(call.arguments || {}, null, 2);
+      step.append(name, args);
+      list.appendChild(step);
+    });
+    content.appendChild(list);
+  } else {
+    add("Tool calls", "No MCP execution trace recorded for this response.");
+  }
+  panel.append(summary, content);
+  item.appendChild(panel);
 }
 
 async function runNaturalLanguageQuery(action = "query") {
@@ -506,6 +556,56 @@ function describeTriplePlan(plan) {
 function truncate(text, maxLength) {
   return text.length > maxLength ? `${text.slice(0, maxLength - 1)}…` : text;
 }
+// Detect an undirected forest in the argument layer; evidence links may contain cycles.
+function argumentTreeLevels(graph) {
+  const args = graph.nodes.filter(n => n.layer === "argument");
+  if (!args.length) return null;
+  const neighbors = new Map(args.map(n => [n.id, new Set()]));
+  const outgoing = new Set();
+  for (const edge of graph.edges) {
+    if (!["Support", "Attack"].includes(edge.type) || !neighbors.has(edge.from) || !neighbors.has(edge.to)) continue;
+    if (edge.from === edge.to) return null;
+    neighbors.get(edge.from).add(edge.to);
+    neighbors.get(edge.to).add(edge.from);
+    outgoing.add(edge.from);
+  }
+  const levels = new Map();
+  const remaining = new Set(neighbors.keys());
+  while (remaining.size) {
+    const component = new Set();
+    const queue = [remaining.values().next().value];
+    for (let i = 0; i < queue.length; i++) {
+      const id = queue[i];
+      if (component.has(id)) continue;
+      component.add(id);
+      for (const next of neighbors.get(id)) if (!component.has(next)) queue.push(next);
+    }
+    const edgeCount = [...component].reduce((sum, id) => sum + neighbors.get(id).size, 0) / 2;
+    if (edgeCount !== component.size - 1) return null;
+    const thesis = debateBundle?.argument_graph?.thesis_id;
+    const root = component.has(thesis) ? thesis : [...component].find(id => !outgoing.has(id)) || queue[0];
+    const walk = [[root, 0]];
+    for (let i = 0; i < walk.length; i++) {
+      const [id, depth] = walk[i];
+      if (levels.has(id)) continue;
+      levels.set(id, depth * 3);
+      remaining.delete(id);
+      for (const next of neighbors.get(id)) if (!levels.has(next)) walk.push([next, depth + 1]);
+    }
+  }
+  for (const node of graph.nodes) {
+    if (levels.has(node.id) || node.layer === "entity") continue;
+    const parent = node.raw?.derived_from || graph.edges.find(e => e.type === "contains" && e.to === node.id)?.from;
+    levels.set(node.id, (levels.get(parent) ?? 0) + 1);
+  }
+  for (const node of graph.nodes.filter(n => n.layer === "entity")) {
+    const attached = graph.edges.filter(e => e.to === node.id || e.from === node.id)
+      .map(e => levels.get(e.from === node.id ? e.to : e.from)).filter(Number.isFinite);
+    levels.set(node.id, attached.length ? Math.max(...attached) + 1 : 2);
+  }
+  return levels;
+}
+
 function renderGraph(graphData, opts = {}) {
   if (!window.vis?.DataSet || !window.vis?.Network) {
     showGraphError("The graph renderer could not be loaded. Reload the page and try again.");
@@ -513,7 +613,8 @@ function renderGraph(graphData, opts = {}) {
   }
 
   hideGraphError();
-  const nodes = graphData.nodes.map(toVisNode);
+  const levels = argumentTreeLevels(graphData);
+  const nodes = graphData.nodes.map(n => ({...toVisNode(n), ...(levels ? {level: levels.get(n.id)} : {})}));
   const edges = graphData.edges.map(toVisEdge);
 
   allNodesDataSet = new vis.DataSet(nodes);
@@ -523,8 +624,9 @@ function renderGraph(graphData, opts = {}) {
   const data = { nodes: allNodesDataSet, edges: allEdgesDataSet };
   const options = {
     autoResize: true,
-    layout: { improvedLayout: true },
-    physics: {
+    layout: levels ? { hierarchical: { enabled: true, direction: "UD", sortMethod: "directed",
+      levelSeparation: 170, nodeSpacing: 220, treeSpacing: 280, shakeTowards: "roots" } } : { improvedLayout: true },
+    physics: levels ? false : {
       solver: "forceAtlas2Based",
       forceAtlas2Based: { gravitationalConstant: -60, springLength: 120, springConstant: 0.06 },
       stabilization: { iterations: 150 },
@@ -540,7 +642,7 @@ function renderGraph(graphData, opts = {}) {
     edges: {
       arrows: { to: { enabled: true, scaleFactor: 0.55 } },
       font: { size: 9, color: "#aab3c2", strokeWidth: 0, face: "IBM Plex Mono" },
-      smooth: { type: "dynamic" },
+      smooth: levels ? { type: "cubicBezier", forceDirection: "vertical", roundness: 0.35 } : { type: "dynamic" },
     },
   };
 
@@ -574,12 +676,14 @@ function hideGraphError() {
 function toVisNode(n) {
   const isArg = n.layer === "argument";
   const isEntity = n.layer === "entity";
+  const isThesis = isArg && n.id === debateBundle?.argument_graph?.thesis_id;
   const palette = isArg
-    ? COLORS.arg
+    ? (isThesis ? COLORS.thesis : COLORS.arg)
     : isEntity ? COLORS.entity : (PREDICATE_COLORS[n.raw?.predicate_type] || PREDICATE_COLORS.other);
   return {
     id: n.id,
-    label: n.label,
+    label: isThesis ? `Thesis · ${n.label}` : n.label,
+    borderWidth: isThesis ? 3 : 1.5,
     title: escapeHtml(n.title),
     shape: isArg ? "box" : isEntity ? "diamond" : "ellipse",
     color: { background: palette.bg, border: palette.border, highlight: palette },

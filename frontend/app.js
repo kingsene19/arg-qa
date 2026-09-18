@@ -3,28 +3,28 @@ const API_BASE = window.AAG_API_BASE ?? (window.location.port === "5500"
   : window.location.origin);
 
 const COLORS = {
-  arg:       { bg: "#e3ab5c", border: "#a9824c", font: "#1d1204" },
-  thesis:    { bg: "#86b9f5", border: "#4386d1", font: "#10243e" },
-  argDim:    { bg: "#4a4530", border: "#3a3628", font: "#8a8677" },
-  entity:    { bg: "#ffffff", border: "#ffffff", font: "#ffffff" },
+  arg:       { bg: "#f8e2b4", border: "#b18338", font: "#4a351a" },
+  thesis:    { bg: "#d5e6f7", border: "#638eba", font: "#1f3e60" },
+  argDim:    { bg: "#eeeae0", border: "#b5afa0", font: "#6b6557" },
+  entity:    { bg: "#e1e8ee", border: "#728897", font: "#304854" },
 };
 const PREDICATE_COLORS = {
-  prohibition:  { bg: "#c96a5c", border: "#9c4c40", font: "#2a0f0b" },
-  permission:   { bg: "#7bbf6a", border: "#57924a", font: "#0e1d0a" },
-  definitional: { bg: "#5aa79b", border: "#3f7c73", font: "#f4efe6" },
-  causal:       { bg: "#e3ab5c", border: "#a9824c", font: "#1d1204" },
-  attribution:  { bg: "#6367a3", border: "#6367a3", font: "#12132b" },
-  other:        { bg: "rgb(107, 118, 134)", border: "#4f5866", font: "#f4efe6" },
+  prohibition:  { bg: "#f4d8d2", border: "#b8675b", font: "#6b332c" },
+  permission:   { bg: "#dcedd4", border: "#71965e", font: "#36512a" },
+  definitional: { bg: "#d6ece6", border: "#60998d", font: "#2b554c" },
+  causal:       { bg: "#f8e2b4", border: "#b18338", font: "#4a351a" },
+  attribution:  { bg: "#e5dff3", border: "#8a77b4", font: "#4e3e75" },
+  other:        { bg: "#e3e8ec", border: "#8797a3", font: "#435763" },
 };
 
 const EDGE_COLORS = {
-  Support: "#7bbf6a",
-  Attack: "#c96a5c",
-  contains: "#8a93a3",
-  co_reference: "#ffffff",
-  has_subject: "#ffffff",
-  has_object: "#ffffff",
-  SELECTS: "#e3ab5c",
+  Support: "#548042",
+  Attack: "#b85c4e",
+  contains: "#88969d",
+  co_reference: "#637f92",
+  has_subject: "#6b8797",
+  has_object: "#6b8797",
+  SELECTS: "#ad7627",
 };
 
 let messages = [];
@@ -235,43 +235,144 @@ function appendPlanning(item, data) {
   summary.textContent = "View planning";
   const content = document.createElement("div");
   content.className = "answer-meta";
+  const metadata = document.createElement("dl");
+  metadata.className = "planning-meta";
   const add = (label, value) => {
-    const row = document.createElement("p");
-    const heading = document.createElement("strong");
-    heading.textContent = `${label}: `;
-    row.append(heading, document.createTextNode(value));
-    content.appendChild(row);
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const detail = document.createElement("dd");
+    detail.textContent = value;
+    metadata.append(term, detail);
   };
-  add("Question", nl.question || "Not recorded");
   add("Scope", data.context?.scope === "initial" ? "Initial debate graph" :
     data.context?.scope === "subgraph" ? "Selected subgraph" : "Not recorded in this response");
-  const interpretation = nl.interpretation || {};
-  add("Interpreted query", interpretation.family || "Not recorded");
-  const parameters = {...interpretation};
-  delete parameters.family;
-  if (Object.keys(parameters).length) add("Constraints", JSON.stringify(parameters, null, 2));
-  const calls = nl.tool_calls;
-  if (Array.isArray(calls) && calls.length) {
-    add("Plan", "Interpret the question using the selected graph and conversation context → validate the selected tool and parameters → execute the graph query → summarize its evidence. One graph query is selected; failed calls may be retried.");
+  if (nl.provider) add("Interpreter", nl.provider === "groq" ? "LLM Agent" : nl.provider);
+  if (data.details?.pipeline?.length) add("Execution", "Each step uses the previous result");
+  const calls = Array.isArray(nl.tool_calls) ? nl.tool_calls.filter(call => call && typeof call === "object") : [];
+  if (calls.length) add("Tool sequence", `${calls.length} recorded ${calls.length === 1 ? "step" : "steps"}`);
+  content.appendChild(metadata);
+  if (calls.length) {
     const heading = document.createElement("h3");
-    heading.textContent = "Tool calls · execution order";
+    heading.textContent = "Tools · execution order";
     content.appendChild(heading);
     const list = document.createElement("ol");
-    calls.forEach(call => {
+    list.className = "tool-call-list";
+    calls.forEach((call, index) => {
       const step = document.createElement("li");
-      const name = document.createElement("strong");
-      name.textContent = `${call.name} · ${call.is_error ? "Failed" : "Completed"}`;
+      step.className = "tool-call";
+      const header = document.createElement("div");
+      header.className = "tool-call-header";
+      const name = document.createElement("code");
+      name.className = "tool-call-name";
+      name.textContent = call.name || "Unknown tool";
+      const status = document.createElement("span");
+      const rejected = call.executed === false || call.status === "rejected";
+      const failed = call.is_error || call.status === "failed";
+      status.className = `call-status${rejected ? " rejected" : failed ? " failed" : ""}`;
+      status.textContent = rejected ? "Not executed" : failed ? "Failed" : "Completed";
+      header.append(name, status);
+      const info = [rejected ? "Validation rejected" : call.kind === "planner" || call.name === "clarify_question" ? "Planner action" : "MCP tool"];
+      if (Number.isInteger(call.attempt)) info.push(`Attempt ${call.attempt}`);
+      if (Number.isFinite(call.duration_ms)) info.push(formatCallDuration(call.duration_ms));
+      const detail = document.createElement("p");
+      detail.className = "call-detail";
+      detail.textContent = info.join(" · ");
+      step.append(header, detail);
+      if (Number.isInteger(call.input_argument_count) && Number.isInteger(call.output_argument_count)) {
+        const scope = document.createElement("p");
+        scope.className = "call-detail";
+        const inputScope = call.input_scope === "initial" ? "Initial debate graph"
+          : call.input_scope === "subgraph" ? "Selected subgraph"
+            : /^step_\d+$/.test(call.input_scope || "") ? `Result of step ${call.input_scope.slice(5)}` : "Input graph";
+        scope.textContent = `${inputScope} · ${call.input_argument_count} → ${call.output_argument_count} arguments`;
+        if (Number.isInteger(call.input_node_count) && Number.isInteger(call.output_node_count)) {
+          scope.textContent += ` · ${call.input_node_count} → ${call.output_node_count} nodes`;
+        }
+        step.appendChild(scope);
+      }
+      if (call.error) {
+        const error = document.createElement("p");
+        error.className = "call-detail";
+        error.textContent = call.error;
+        step.appendChild(error);
+      }
+      const solverCalls = Array.isArray(call.solver_calls) ? call.solver_calls.filter(solver => solver && typeof solver === "object") : [];
+      solverCalls.forEach((solver, solverIndex) => appendSolverCall(step, solver, `${index + 1}.${solverIndex + 1}`));
+      if (!solverCalls.length && call.solver?.backend) appendSolverAttribution(step, call.solver);
+      const parameters = document.createElement("details");
+      parameters.className = "tool-arguments";
+      const parametersSummary = document.createElement("summary");
+      parametersSummary.textContent = "Input parameters";
       const args = document.createElement("pre");
-      args.textContent = JSON.stringify(call.arguments || {}, null, 2);
-      step.append(name, args);
+      args.textContent = JSON.stringify(call.arguments ?? {}, null, 2);
+      parameters.append(parametersSummary, args);
+      step.appendChild(parameters);
       list.appendChild(step);
     });
     content.appendChild(list);
   } else {
-    add("Tool calls", "No MCP execution trace recorded for this response.");
+    const empty = document.createElement("p");
+    empty.className = "call-detail";
+    empty.textContent = "No tool execution trace was recorded for this response.";
+    content.appendChild(empty);
+  }
+  // Older exported chats contain backend attribution but no per-call solver events.
+  if (data.details?.solver?.backend && !calls.some(call => call.solver?.backend || call.solver_calls?.length)) {
+    appendSolverAttribution(content, data.details.solver);
   }
   panel.append(summary, content);
   item.appendChild(panel);
+}
+
+function formatCallDuration(milliseconds) {
+  return milliseconds < 1000 ? `${Math.max(0, Math.round(milliseconds))} ms` : `${(milliseconds / 1000).toFixed(2)} s`;
+}
+
+function appendSolverCall(parent, solver, order) {
+  const section = document.createElement("section");
+  section.className = "solver-call";
+  const title = document.createElement("strong");
+  title.className = "solver-call-title";
+  title.textContent = `${order} · ${solver.backend || solver.name || "Semantics"} solver`;
+  const description = document.createElement("p");
+  const semantics = solver.semantics ? `${solver.semantics} semantics` : "semantics";
+  description.textContent = solver.status === "failed"
+    ? `${solver.invoked ? "Solver call" : "Solver request"} to compute ${semantics} failed.`
+    : solver.empty_framework
+      ? "Empty argument graph · the empty extension was returned without invoking the solver."
+      : solver.cache_hit
+        ? `Reused cached ${semantics} computed by ${solver.backend || solver.name || "the solver"}.`
+        : solver.invoked
+          ? `Called to compute ${semantics}.`
+          : `Requested ${semantics}; solver invocation was not recorded.`;
+  const facts = [];
+  if (solver.task) facts.push(`Task ${solver.task}`);
+  if (solver.invoked && solver.transport) facts.push(solver.transport === "tcp" ? "Solver service" : "Local executable");
+  if (Number.isFinite(solver.duration_ms)) facts.push(formatCallDuration(solver.duration_ms));
+  if (Number.isInteger(solver.extension_count)) facts.push(`${solver.extension_count} ${solver.extension_count === 1 ? "extension" : "extensions"}`);
+  const detail = document.createElement("p");
+  detail.className = "call-detail";
+  detail.textContent = facts.join(" · ");
+  section.append(title, description, detail);
+  if (solver.error) {
+    const error = document.createElement("p");
+    error.className = "call-detail";
+    error.textContent = solver.error;
+    section.appendChild(error);
+  }
+  parent.appendChild(section);
+}
+
+function appendSolverAttribution(parent, solver) {
+  const note = document.createElement("p");
+  note.className = "solver-call";
+  const title = document.createElement("strong");
+  title.className = "solver-call-title";
+  title.textContent = `Semantics backend · ${solver.backend}`;
+  note.append(title, document.createTextNode(solver.backend === "python"
+    ? "Computed using the Python semantics backend."
+    : "Solver invocation details were not recorded for this response."));
+  parent.appendChild(note);
 }
 
 async function runNaturalLanguageQuery(action = "query") {
@@ -641,7 +742,7 @@ function renderGraph(graphData, opts = {}) {
     },
     edges: {
       arrows: { to: { enabled: true, scaleFactor: 0.55 } },
-      font: { size: 9, color: "#aab3c2", strokeWidth: 0, face: "IBM Plex Mono" },
+      font: { size: 9, color: "#5a6a75", strokeWidth: 3, strokeColor: "#f7f5f0", face: "IBM Plex Mono" },
       smooth: levels ? { type: "cubicBezier", forceDirection: "vertical", roundness: 0.35 } : { type: "dynamic" },
     },
   };
@@ -686,21 +787,27 @@ function toVisNode(n) {
     borderWidth: isThesis ? 3 : 1.5,
     title: escapeHtml(n.title),
     shape: isArg ? "box" : isEntity ? "diamond" : "ellipse",
-    color: { background: palette.bg, border: palette.border, highlight: palette },
+    color: {
+      background: palette.bg,
+      border: palette.border,
+      highlight: { background: palette.bg, border: "#315f73" },
+      hover: { background: palette.bg, border: "#315f73" },
+    },
+    borderWidthSelected: 4,
     font: { color: palette.font },
     size: isArg ? undefined : isEntity ? 12 : 14,
   };
 }
 
 function toVisEdge(e) {
-  const color = EDGE_COLORS[e.type] || "#666";
+  const color = EDGE_COLORS[e.type] || "#6b7a84";
   const dashed = e.type === "contains" ? [4, 3]
     : e.type === "co_reference" ? [1, 3]
     : e.type === "has_subject" || e.type === "has_object" ? [2, 2] : false;
   return {
     from: e.from,
     to: e.to,
-    color: { color, opacity: e.type === "co_reference" ? 0.5 : 0.9 },
+    color: { color, highlight: "#315f73", hover: "#315f73", opacity: e.type === "co_reference" ? 0.8 : 0.9 },
     dashes: dashed,
     width: e.type === "Support" || e.type === "Attack" ? 2 : 1,
     label: e.type === "Support" || e.type === "Attack" ? e.type : "",

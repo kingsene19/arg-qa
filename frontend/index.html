@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="vendor/vis-network.min.js"></script>
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <section id="welcome" class="welcome">
@@ -81,31 +81,31 @@
         <div class="legend-group">
           <h3>Nodes</h3>
           <ul>
-            <li><i class="legend-node box" style="--key-color:#86b9f5" aria-hidden="true"></i>Thesis · main claim</li>
-            <li><i class="legend-node box" style="--key-color:#e3ab5c" aria-hidden="true"></i>Argument</li>
-            <li><i class="legend-node diamond" style="--key-color:#ffffff" aria-hidden="true"></i>Entity · shared concept</li>
+            <li><i class="legend-node box" style="--key-color:#d5e6f7" aria-hidden="true"></i>Thesis · main claim</li>
+            <li><i class="legend-node box" style="--key-color:#f8e2b4" aria-hidden="true"></i>Argument</li>
+            <li><i class="legend-node diamond" style="--key-color:#e1e8ee" aria-hidden="true"></i>Entity · shared concept</li>
           </ul>
         </div>
         <div class="legend-group">
           <h3>Statements · color by claim category</h3>
           <ul>
-            <li><i class="legend-node" style="--key-color:#c96a5c" aria-hidden="true"></i>Prohibition</li>
-            <li><i class="legend-node" style="--key-color:#7bbf6a" aria-hidden="true"></i>Permission</li>
-            <li><i class="legend-node" style="--key-color:#5aa79b" aria-hidden="true"></i>Definition</li>
-            <li><i class="legend-node" style="--key-color:#e3ab5c" aria-hidden="true"></i>Causal claim</li>
-            <li><i class="legend-node" style="--key-color:#6367a3" aria-hidden="true"></i>Attribution</li>
-            <li><i class="legend-node" style="--key-color:#6b7686" aria-hidden="true"></i>Other</li>
+            <li><i class="legend-node" style="--key-color:#f4d8d2" aria-hidden="true"></i>Prohibition</li>
+            <li><i class="legend-node" style="--key-color:#dcedd4" aria-hidden="true"></i>Permission</li>
+            <li><i class="legend-node" style="--key-color:#d6ece6" aria-hidden="true"></i>Definition</li>
+            <li><i class="legend-node" style="--key-color:#f8e2b4" aria-hidden="true"></i>Causal claim</li>
+            <li><i class="legend-node" style="--key-color:#e5dff3" aria-hidden="true"></i>Attribution</li>
+            <li><i class="legend-node" style="--key-color:#e3e8ec" aria-hidden="true"></i>Other</li>
           </ul>
         </div>
         <div class="legend-group">
           <h3>Relationships</h3>
           <ul>
-            <li><i class="legend-edge" style="--key-color:#7bbf6a" aria-hidden="true"></i>Supports → argument</li>
-            <li><i class="legend-edge" style="--key-color:#c96a5c" aria-hidden="true"></i>Attacks → argument</li>
-            <li><i class="legend-edge dashed" style="--key-color:#8a93a3" aria-hidden="true"></i>Argument → extracted statement</li>
-            <li><i class="legend-edge dotted undirected" style="--key-color:#ffffff" aria-hidden="true"></i>Shared entity between statements</li>
-            <li><i class="legend-edge dashed" style="--key-color:#ffffff" aria-hidden="true"></i>Statement → subject / object entity</li>
-            <li><i class="legend-edge" style="--key-color:#e3ab5c" aria-hidden="true"></i>Selects → query match</li>
+            <li><i class="legend-edge" style="--key-color:#548042" aria-hidden="true"></i>Supports → argument</li>
+            <li><i class="legend-edge" style="--key-color:#b85c4e" aria-hidden="true"></i>Attacks → argument</li>
+            <li><i class="legend-edge dashed" style="--key-color:#88969d" aria-hidden="true"></i>Argument → extracted statement</li>
+            <li><i class="legend-edge dotted undirected" style="--key-color:#637f92" aria-hidden="true"></i>Shared entity between statements</li>
+            <li><i class="legend-edge dashed" style="--key-color:#6b8797" aria-hidden="true"></i>Statement → subject / object entity</li>
+            <li><i class="legend-edge" style="--key-color:#ad7627" aria-hidden="true"></i>Selects → query match</li>
           </ul>
         </div>
         <p class="legend-note">Tree-shaped argument graphs descend from their root, with the thesis at the top of its tree. Arrows show relationship direction; supports and attacks point toward the argument they address. Click a node to inspect it.</p>
@@ -122,6 +122,6 @@
   </section>
 </main>
 <script src="graph-history.js?v=1"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

@@ -647,7 +647,7 @@ class QueryEngine:
             text = f"The grounded extension contains {len(args)} argument(s)."
         elif semantics == "preferred":
             exts = self.af.preferred_extensions()
-            args = sorted(self.af.acceptable_arguments(mode))
+            args = self._extension_arguments(exts, mode)
             text = (f"There are {len(exts)} preferred extension(s). "
                     f"{'Union' if mode == 'credulous' else 'Intersection'} "
                     f"({mode}) contains {len(args)} argument(s).")
@@ -660,7 +660,8 @@ class QueryEngine:
             args = self._extension_arguments(exts, mode)
             text = f"There are {len(exts)} stable extension(s), {len(args)} argument(s) are selected ({mode})."
         elif semantics == "acceptable":
-            args = sorted(self.af.acceptable_arguments(mode))
+            exts = self.af.preferred_extensions()
+            args = self._extension_arguments(exts, mode)
             text = f"{len(args)} argument(s) are {mode}ly acceptable (in {'some' if mode=='credulous' else 'every'} preferred extension)."
         else:
             return QueryResult(query=semantics, answer_text=f"Unknown semantics '{semantics}'.", node_ids=[])
@@ -684,7 +685,7 @@ class QueryEngine:
                      f"{semantics}_extension" if semantics in {"grounded", "ideal"} else
                      f"{semantics}_extensions"):
                     args if semantics in {"grounded", "ideal"} else
-                    [sorted(ext) for ext in (self.af.preferred_extensions() if semantics == "acceptable" else exts)]
+                    [sorted(ext) for ext in exts]
                 },
                 "solver": backend_info(),
             },

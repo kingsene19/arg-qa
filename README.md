@@ -5,8 +5,8 @@ Ask natural-language questions about debate argument graphs, inspect the evidenc
 ## How a question is answered
 
 1. The assistant receives the question, recent conversation, and a bounded vocabulary from the selected graph.
-2. It selects a typed query tool discovered from a real MCP server. The app uses the official MCP SDK to initialize a request-scoped session, list tools, validate parameters, and call the selected tool.
-3. The tool executes against the selected graph. Argumentation queries call **mu-toksia**; the LLM does not compute extensions.
+2. It selects a typed query tool or an ordered plan of 2–6 primitive tools discovered from a real MCP server. The app uses the official MCP SDK to validate every step before execution and call each tool in order.
+3. Each tool executes against the graph produced by the preceding step. Filters retain selected arguments and their attached evidence and entities. Argumentation queries call **mu-toksia** on that step's argumentation framework; the LLM does not compute extensions. For example, `semantics → topic` filters arguments accepted in the starting graph, while `topic → semantics` recomputes acceptance after the topic filter has removed other arguments and their attacks.
 4. A second request receives the returned nodes, edges, source IDs and computed result, and writes a natural-language answer with evidence references. Large results are explicitly marked as sampled for the explanation; the displayed graph retains the complete result.
 
 The MCP tools cover thesis, semantics, topic, concept, triple patterns, triple evidence, triple connections, argument provenance, predicate categories, unsubstantiated claims, ungrounded concepts, cross queries, and RPGQ cross-layer queries. Invalid parameters can be corrected up to twice; ambiguity produces a clarification without changing the graph. Assitant or solver failures preserve the previous graph.

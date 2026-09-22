@@ -2,6 +2,23 @@
 
 Ask natural-language questions about debate argument graphs, inspect the evidence, and refine or undo graph queries.
 
+## Set up your agent
+
+Before starting or importing a chat, choose an AI provider and model and enter your API key. Each provider offers two model choices:
+
+| Provider | Models |
+| --- | --- |
+| OpenAI | GPT-4.1 Mini, GPT-4.1 |
+| Anthropic | Claude Sonnet 4.6, Claude Haiku 4.5 |
+| Groq | GPT-OSS 120B, Llama 3.3 70B |
+| OpenRouter | OpenAI GPT-4.1 Mini, Anthropic Claude Haiku 4.5 |
+
+The selected provider handles both statement extraction for uploads and the chat agent's planning and answers. Use **AI settings** to change your provider, key, or model during a conversation. Credentials stay in memory for the open page and are sent through the app server to the selected provider; they are not saved in browser storage, debate bundles, or chat exports. Reloading requires entering a key again.
+
+Support and attack relationships appear as undirected lines in the graph and legend. Their source and target remain available to the argumentation queries and solver.
+
+The integrations follow the official [OpenAI Chat API](https://platform.openai.com/docs/api-reference/chat/create), [Anthropic Messages API](https://platform.claude.com/docs/en/api/messages/create), [Groq tool use documentation](https://console.groq.com/docs/tool-use/overview), and [OpenRouter quickstart](https://openrouter.ai/docs/quickstart).
+
 ## How a question is answered
 
 1. The assistant receives the question, recent conversation, and a bounded vocabulary from the selected graph.
@@ -12,6 +29,8 @@ Ask natural-language questions about debate argument graphs, inspect the evidenc
 The MCP tools cover thesis, semantics, topic, concept, triple patterns, triple evidence, triple connections, argument provenance, predicate categories, unsubstantiated claims, ungrounded concepts, cross queries, and RPGQ cross-layer queries. Invalid parameters can be corrected up to twice; ambiguity produces a clarification without changing the graph. Assitant or solver failures preserve the previous graph.
 
 Offline implementations are available only through explicit `ARGQA_INTERPRETER=deterministic` and `ARGQA_SEMANTICS_BACKEND=python` settings; no silent fallback occurs.
+
+Direct API clients may omit provider settings to use the server configuration. Set `ARGQA_INTERPRETER` to `groq` (default), `openai`, `anthropic`, or `openrouter` with the corresponding `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `OPENROUTER_API_KEY`. Optional `<PROVIDER>_QUERY_MODEL` and `<PROVIDER>_EXTRACTION_MODEL` variables override server defaults. Explicit request credentials always take precedence and are never replaced with a server key.
 
 ## Extension solver
 

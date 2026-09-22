@@ -20,6 +20,7 @@ from .natural_language import NaturalLanguageInterpreter
 from .query_engine import QueryEngine
 from .solver import SolverError, backend_info
 from .llm_interpreter import InterpreterError
+from .llm_providers import LLMOptions, PROVIDERS, create_client, openrouter_models, provider_metadata
 
 load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False, interpolate=False)
 
@@ -62,7 +63,7 @@ class ConversationMessage(BaseModel):
     text: str = Field(max_length=8_000)
 
 
-class NaturalLanguageQuery(BaseModel):
+class NaturalLanguageQuery(LLMOptions):
 
 
     question: str = Field(min_length=1, max_length=2_000)
@@ -112,6 +113,16 @@ def list_debates():
         "debates": [{"id": d.id, "display_name": d.display_name} for d in debates],
         "current": _state["debate_id"],
     }
+
+
+@app.get("/api/providers")
+def list_providers():
+    return {"providers": provider_metadata()}
+
+
+@app.get("/api/providers/openrouter/models")
+def list_openrouter_models():
+    return {"models": openrouter_models()}
 
 
 @app.post("/api/debates/{debate_id}/load")
@@ -235,7 +246,8 @@ def natural_language_query(payload: NaturalLanguageQuery):
     else:
         result = NaturalLanguageInterpreter(
             engine, previous_engine, [message.model_dump() for message in payload.history],
-            scope="initial" if payload.context_node_ids is None else "subgraph"
+            scope="initial" if payload.context_node_ids is None else "subgraph",
+            client=create_client(payload.provider, payload.api_key, payload.model) if payload.provider else None,
         ).answer(payload.question)
     if debate_id != _state["debate_id"]:
         raise HTTPException(status_code=409, detail="The active debate changed. Reload before continuing.")
@@ -290,13 +302,17 @@ def _activate_bundle(bundle: DebateBundle):
 
 @app.get("/api/extraction/status")
 def extraction_status():
-    return {"available": bool(os.environ.get("GROQ_API_KEY"))}
+    provider = os.environ.get("ARGQA_INTERPRETER", "groq")
+    if provider not in PROVIDERS:
+        provider = "groq"
+    return {"available": bool(os.environ.get(provider.upper() + "_API_KEY"))}
 
 
 @app.post("/api/debates/upload")
 def upload_debate(payload: UploadRequest):
     try:
-        bundle = extract(payload.argument_graph)
+        client = create_client(payload.provider, payload.api_key, payload.model) if payload.provider else None
+        bundle = extract(payload.argument_graph, client=client)
     except RuntimeError as error:
         raise HTTPException(status_code=503, detail=str(error))
     return _activate_bundle(bundle)
@@ -332,9 +348,12 @@ def active_bundle(debate_id: str):
 
 @app.get("/api/services")
 def services():
-    return {"interpreter": {"provider": os.environ.get("ARGQA_INTERPRETER", "groq"),
-                            "configured": bool(os.environ.get("GROQ_API_KEY")),
-                            "model": os.environ.get("GROQ_QUERY_MODEL", "openai/gpt-oss-120b")},
+    provider = os.environ.get("ARGQA_INTERPRETER", "groq")
+    config = PROVIDERS.get(provider, {})
+    return {"interpreter": {"provider": provider,
+                            "configured": provider == "deterministic" or bool(
+                                config and os.environ.get(provider.upper() + "_API_KEY")),
+                            "model": os.environ.get(provider.upper() + "_QUERY_MODEL", config.get("default_model"))},
             "solver": backend_info()}
 
 

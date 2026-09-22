@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import json
 import os
-import urllib.error
-import urllib.request
 from time import perf_counter
 
 import anyio
@@ -13,41 +11,15 @@ from mcp.shared.memory import create_connected_server_and_client_session
 from .mcp_tools import GraphQueryTools
 from .query_engine import QueryResult
 from .query_pipeline import build_step_scope, step_counts
+from .llm_providers import InterpreterError, ProviderClient, create_client
 
 
-class InterpreterError(RuntimeError):
-    pass
-
-
-class GroqClient:
-    def complete(self, messages, tools=None, tool_choice=None):
-        key = os.environ.get("GROQ_API_KEY")
-        if not key:
-            raise InterpreterError("Configure GROQ_API_KEY on the server to use the Groq interpreter.")
-        payload = {"model": os.environ.get("GROQ_QUERY_MODEL", "openai/gpt-oss-120b"),
-                   "messages": messages, "temperature": 0, "max_completion_tokens": 4096}
-        if tools:
-            payload.update(tools=tools, tool_choice=tool_choice or "required", parallel_tool_calls=False)
-        request = urllib.request.Request(
-            "https://api.groq.com/openai/v1/chat/completions", data=json.dumps(payload).encode(),
-            headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "ArgQA/2.0"})
-        try:
-            with urllib.request.urlopen(request, timeout=60) as response:
-                choice = json.load(response)["choices"][0]
-            if choice.get("finish_reason") not in {"stop", "tool_calls"}:
-                raise ValueError("Incomplete model response")
-            message = choice["message"]
-            if not isinstance(message, dict):
-                raise ValueError("Invalid model response")
-            return message
-        except urllib.error.HTTPError as error:
-            reasons = {401: "Groq rejected the API key.", 403: "Groq denied access to the model.",
-                       429: "Groq's rate or quota limit was reached. Try again shortly.",
-                       400: "Groq rejected the tool request. Check GROQ_QUERY_MODEL supports tool calling.",
-                       404: "The selected Groq model was not found."}
-            raise InterpreterError(reasons.get(error.code, "Groq is unavailable. Please try again.")) from None
-        except (OSError, ValueError, KeyError, IndexError, TypeError):
-            raise InterpreterError("Groq did not return a complete, valid response. Your graph has not changed.") from None
+class GroqClient(ProviderClient):
+    """Compatibility for code that constructs the original Groq-only client."""
+    def __init__(self):
+        client = create_client("groq", os.environ.get("GROQ_API_KEY"),
+                               os.environ.get("GROQ_QUERY_MODEL", "openai/gpt-oss-120b"))
+        super().__init__(client.provider, client._api_key.get_secret_value(), client.model)
 
 
 ROUTING_PROMPT = """You are the query planner for a debate argument graph. Choose exactly ONE supplied action:
@@ -133,13 +105,16 @@ def evidence_payload(graph, result):
             "truncated": len(nodes) < len(result.node_ids) or len(edges) > 300}
 
 
-class GroqInterpreter:
+class LLMInterpreter:
     def __init__(self, engine, previous_engine=None, history=None, client=None, scope="initial"):
         self.engine = engine
         self.previous_engine = previous_engine
         self.history = history or []
         self.scope = scope
-        self.client = client or GroqClient()
+        self.client = client or create_client()
+        self.provider = getattr(self.client, "provider", "groq")
+        self.model = getattr(self.client, "model", os.environ.get("GROQ_QUERY_MODEL", "openai/gpt-oss-120b"))
+        self.provider_name = getattr(self.client, "name", self.provider)
 
     def answer(self, question):
         try:
@@ -299,7 +274,7 @@ class GroqInterpreter:
                 except (ValueError, KeyError, TypeError, ValidationError) as error:
                     entry.update(status="failed" if entry["executed"] else "rejected",
                                  is_error=True, error=str(error)[:1200])
-                    messages.append({"role": "assistant", "content": None, "tool_calls": calls})
+                    messages.append(message)
                     messages.append({"role": "tool", "tool_call_id": call.get("id", "invalid"),
                                      "content": json.dumps({"error": str(error)[:1200], "instruction": "Correct the query parameters or clarify."})})
                 finally:
@@ -307,11 +282,11 @@ class GroqInterpreter:
         if clarification is not None:
             return QueryResult(query="natural_language:clarification", answer_text=clarification,
                                details={"action": "clarify", "natural_language": {
-                                   "question": question, "provider": "groq",
-                                   "model": os.environ.get("GROQ_QUERY_MODEL", "openai/gpt-oss-120b"),
+                                   "question": question, "provider": self.provider,
+                                   "model": self.model,
                                    "tool_calls": trace, "interpretation": {"family": "unmatched"}}})
         if selected is None:
-            raise InterpreterError("Groq could not select a valid query after three attempts. Try rephrasing your question.")
+            raise InterpreterError(f"{self.provider_name} could not select a valid query after three attempts. Try rephrasing your question.")
         if selected.details.get("action") == "undo":
             answer = selected.answer_text
         else:
@@ -322,10 +297,13 @@ class GroqInterpreter:
                 {"role": "user", "content": json.dumps({"question": question, "evidence": evidence})}]))
             answer = message.get("content")
             if not isinstance(answer, str) or not answer.strip():
-                raise InterpreterError("Groq returned an empty answer. Your previous graph is unchanged.")
+                raise InterpreterError(f"{self.provider_name} returned an empty answer. Your previous graph is unchanged.")
         return QueryResult(query=f"natural_language:{selected.query}", answer_text=answer,
                            node_ids=selected.node_ids, details={**selected.details, "natural_language": {
-                               "question": question, "provider": "groq",
-                               "model": os.environ.get("GROQ_QUERY_MODEL", "openai/gpt-oss-120b"),
+                               "question": question, "provider": self.provider,
+                               "model": self.model,
                                "interpretation": {"family": selected.details["tool"], **selected.details["parameters"]},
                                "tool_calls": trace, "computed_answer": selected.answer_text}})
+
+
+GroqInterpreter = LLMInterpreter

@@ -7,14 +7,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="vendor/vis-network.min.js"></script>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <section id="welcome" class="welcome">
   <div class="welcome-card">
     <p class="eyebrow">ArgQA</p>
     <h1>Hello, welcome to ArgQA!</h1>
-    <p class="intro">Please enter a debate that I can help you explore through its arguments, relationships, and evidence.</p>
+    <p class="intro">Connect your AI provider, then choose a debate to explore its arguments, relationships, and evidence.</p>
+    <section id="ai-setup" class="ai-setup" aria-labelledby="ai-setup-title">
+      <h2 id="ai-setup-title">Connect your AI provider</h2>
+      <p class="hint">Use your own API key for statement extraction and chat.</p>
+      <div class="ai-fields">
+        <div>
+          <label for="ai-provider">Provider</label>
+          <select id="ai-provider">
+            <option value="groq">Groq</option>
+            <option value="openai">OpenAI</option>
+            <option value="anthropic">Anthropic</option>
+            <option value="openrouter">OpenRouter</option>
+          </select>
+        </div>
+        <div>
+          <label for="ai-model">Model</label>
+          <select id="ai-model" required aria-describedby="ai-model-hint" disabled><option value="">Loading models…</option></select>
+        </div>
+      </div>
+      <div class="model-help">
+        <p id="ai-model-hint" class="hint" role="status">Choose a model for your agent.</p>
+        <button id="retry-providers" class="run ghost" type="button" hidden>Retry</button>
+      </div>
+      <label for="ai-key">API key</label>
+      <div class="key-input">
+        <input id="ai-key" type="password" required maxlength="1024" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter your Groq API key" aria-describedby="ai-key-hint ai-settings-status">
+        <button id="toggle-key" class="run ghost" type="button" aria-label="Show API key" aria-pressed="false">Show</button>
+      </div>
+      <p id="ai-key-hint" class="hint">Your key is kept only for this open page and sent through the app server to your selected provider. It is never saved in chat exports.</p>
+      <p id="ai-settings-status" role="status" aria-live="polite"></p>
+    </section>
     <div class="start-tabs" role="tablist" aria-label="Choose a debate source">
       <button id="upload-tab" role="tab" aria-selected="true" aria-controls="upload-option">1. Upload a debate</button>
       <button id="examples-tab" role="tab" aria-selected="false" aria-controls="examples-option" tabindex="-1">2. Example debates</button>
@@ -43,7 +73,7 @@
       </div>
     </section>
     <p id="setup-status" role="status" aria-live="polite"></p>
-    <div class="resume-row"><span>Already started a conversation?</span><button class="run ghost" id="import-welcome">Import chat</button><button class="run ghost" id="back-chat" hidden>Back to chat</button></div>
+    <div class="resume-row"><span>Already started a conversation?</span><button class="run ghost" id="import-welcome">Import chat</button><button class="run ghost" id="back-chat" hidden>Save &amp; return to chat</button></div>
   </div>
 </section>
 <input id="chat-file" type="file" accept=".json,application/json" hidden>
@@ -51,7 +81,8 @@
   <section class="chat-panel" aria-label="Graph chat">
     <header class="chat-header">
       <h1>Argument Graph</h1>
-      <div class="chat-actions"><button class="run ghost" id="new-debate">New debate</button><button class="run ghost" id="export-chat">Export chat</button><button class="run ghost" id="import-chat">Import chat</button></div>
+      <div class="chat-actions"><button class="run ghost" id="new-debate">New debate</button><button class="run ghost" id="ai-settings">AI settings</button><button class="run ghost" id="export-chat">Export chat</button><button class="run ghost" id="import-chat">Import chat</button></div>
+      <p id="active-ai" class="active-ai"></p>
       <p id="chat-status" role="status"></p>
     </header>
     <div id="chat-history" role="log" aria-label="Chat messages" aria-live="polite"></div>
@@ -100,15 +131,15 @@
         <div class="legend-group">
           <h3>Relationships</h3>
           <ul>
-            <li><i class="legend-edge" style="--key-color:#548042" aria-hidden="true"></i>Supports → argument</li>
-            <li><i class="legend-edge" style="--key-color:#b85c4e" aria-hidden="true"></i>Attacks → argument</li>
+            <li><i class="legend-edge undirected" style="--key-color:#548042" aria-hidden="true"></i>Support between arguments</li>
+            <li><i class="legend-edge undirected" style="--key-color:#b85c4e" aria-hidden="true"></i>Attack between arguments</li>
             <li><i class="legend-edge dashed" style="--key-color:#88969d" aria-hidden="true"></i>Argument → extracted statement</li>
             <li><i class="legend-edge dotted undirected" style="--key-color:#637f92" aria-hidden="true"></i>Shared entity between statements</li>
             <li><i class="legend-edge dashed" style="--key-color:#6b8797" aria-hidden="true"></i>Statement → subject / object entity</li>
             <li><i class="legend-edge" style="--key-color:#ad7627" aria-hidden="true"></i>Selects → query match</li>
           </ul>
         </div>
-        <p class="legend-note">Tree-shaped argument graphs descend from their root, with the thesis at the top of its tree. Arrows show relationship direction; supports and attacks point toward the argument they address. Click a node to inspect it.</p>
+        <p class="legend-note">Tree-shaped argument graphs descend from their root, with the thesis at the top of its tree. Support and attack relationships are shown as undirected lines. Click a node to inspect it.</p>
       </div>
     </details>
     <div class="canvas-wrap">
@@ -122,6 +153,6 @@
   </section>
 </main>
 <script src="graph-history.js?v=1"></script>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

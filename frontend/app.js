@@ -40,11 +40,118 @@ let network = null;
 let fullGraph = { nodes: [], edges: [] };
 let allNodesDataSet = null;
 let allEdgesDataSet = null;
+// Credentials stay in page memory, outside chat history, exports, and browser storage.
+let aiSettings = null;
+let providerOptions = [];
 document.addEventListener("DOMContentLoaded", async () => {
   wireButtons();
   wireSetup();
-  await populateDebateList();
+  wireAISetup();
+  await Promise.allSettled([populateDebateList(), populateProviders()]);
 });
+
+async function populateProviders() {
+  const retry = document.getElementById("retry-providers");
+  retry.disabled = true;
+  try {
+    const data = await apiJSON("/api/providers");
+    providerOptions = data.providers;
+    updateProviderModel();
+    retry.hidden = true;
+  } catch {
+    document.getElementById("ai-model-hint").textContent = "Could not load the available models. Please retry.";
+    retry.hidden = false;
+  } finally {
+    retry.disabled = queryPending;
+  }
+}
+
+function providerName(provider) {
+  return {groq: "Groq", openai: "OpenAI", anthropic: "Anthropic", openrouter: "OpenRouter"}[provider] || provider;
+}
+
+function updateProviderModel() {
+  const provider = document.getElementById("ai-provider").value;
+  const model = document.getElementById("ai-model");
+  const config = providerOptions.find(option => option.id === provider);
+  model.replaceChildren();
+  for (const choice of config?.models || []) {
+    const option = document.createElement("option");
+    option.value = choice.id;
+    option.textContent = choice.name;
+    model.appendChild(option);
+  }
+  if (config) model.value = config.default_model;
+  model.disabled = queryPending || !model.options.length;
+  document.getElementById("ai-model-hint").textContent = config
+    ? "Your selected model handles statement extraction and chat."
+    : "Models are unavailable. Please retry loading the provider settings.";
+}
+
+function showAISetup() {
+  document.getElementById("workspace").hidden = true;
+  document.getElementById("welcome").hidden = false;
+  document.getElementById("ai-setup").scrollIntoView({block: "start"});
+}
+
+function saveAISettings() {
+  const provider = document.getElementById("ai-provider").value;
+  const key = document.getElementById("ai-key");
+  const model = document.getElementById("ai-model");
+  const apiKey = key.value.trim();
+  const modelId = model.value.trim();
+  const status = document.getElementById("ai-settings-status");
+  let error = "";
+  let field = key;
+  if (!apiKey) error = `Enter your ${providerName(provider)} API key before starting chat.`;
+  else if (/\s/.test(apiKey)) error = "The API key cannot contain spaces or line breaks.";
+  else if (!providerOptions.find(option => option.id === provider)?.models.some(option => option.id === modelId)) {
+    error = "Choose an available model before starting chat."; field = model;
+  }
+  if (error) {
+    status.textContent = error;
+    showAISetup();
+    field.focus();
+    return false;
+  }
+  status.textContent = "";
+  aiSettings = {provider, api_key: apiKey, model: modelId};
+  document.getElementById("active-ai").textContent = `${providerName(provider)} · ${modelId}`;
+  maskAPIKey();
+  return true;
+}
+
+function maskAPIKey() {
+  document.getElementById("ai-key").type = "password";
+  document.getElementById("toggle-key").textContent = "Show";
+  document.getElementById("toggle-key").setAttribute("aria-label", "Show API key");
+  document.getElementById("toggle-key").setAttribute("aria-pressed", "false");
+}
+
+function wireAISetup() {
+  document.getElementById("ai-provider").addEventListener("change", () => {
+    // Never reuse a different provider's key after switching providers.
+    document.getElementById("ai-key").value = "";
+    maskAPIKey();
+    document.getElementById("ai-key").placeholder = `Enter your ${providerName(document.getElementById("ai-provider").value)} API key`;
+    document.getElementById("ai-settings-status").textContent = "";
+    updateProviderModel();
+  });
+  document.getElementById("retry-providers").addEventListener("click", populateProviders);
+  document.getElementById("toggle-key").addEventListener("click", () => {
+    const key = document.getElementById("ai-key");
+    const show = key.type === "password";
+    key.type = show ? "text" : "password";
+    document.getElementById("toggle-key").textContent = show ? "Hide" : "Show";
+    document.getElementById("toggle-key").setAttribute("aria-label", show ? "Hide API key" : "Show API key");
+    document.getElementById("toggle-key").setAttribute("aria-pressed", String(show));
+  });
+  document.getElementById("ai-settings").addEventListener("click", () => {
+    document.getElementById("setup-status").textContent = "Update your provider, key, or model, then save and return to chat.";
+    showAISetup();
+    document.getElementById("ai-key").focus();
+  });
+}
 
 function wireButtons() {
   document.getElementById("submit-natural-language-query").addEventListener("click", runNaturalLanguageQuery);
@@ -100,7 +207,7 @@ async function populateDebateList() {
 }
 
 async function loadDebate(debateId) {
-  if (queryPending) return;
+  if (queryPending || !saveAISettings()) return;
   toggleLoading(true);
   setDebateTitle(null, "loading…");
   try {
@@ -156,11 +263,12 @@ function setDebateTitle(name, fallback) {
 }
 function toggleLoading(on) {
   queryPending = on;
-  for (const id of ["submit-natural-language-query", "load-debate", "query-scope", "reset-view", "undo-graph", "upload-debate", "import-chat", "import-welcome", "export-chat", "new-debate", "back-chat", "graph-file", "chat-file", "debate-select", "upload-tab", "examples-tab"]) {
+  for (const id of ["submit-natural-language-query", "load-debate", "query-scope", "reset-view", "undo-graph", "upload-debate", "import-chat", "import-welcome", "export-chat", "new-debate", "back-chat", "graph-file", "chat-file", "debate-select", "upload-tab", "examples-tab", "ai-provider", "ai-model", "ai-key", "toggle-key", "retry-providers", "ai-settings"]) {
     document.getElementById(id).disabled = on;
   }
   document.getElementById("submit-natural-language-query").textContent = on ? "…" : "Send";
   document.getElementById("chat-history").setAttribute("aria-busy", String(on));
+  document.getElementById("ai-model").disabled = on || !providerOptions.length;
   updateScope();
 }
 
@@ -378,6 +486,7 @@ function appendSolverAttribution(parent, solver) {
 async function runNaturalLanguageQuery(action = "query") {
   action = action === "undo" ? "undo" : "query";
   if (queryPending || !activeDebateId) return;
+  if (!aiSettings && !saveAISettings()) return;
   const input = document.getElementById("natural-language-query");
   const question = action === "undo" ? "Go back to the previous graph." : input.value.trim();
   if (action === "undo" && !graphHistory.previous()) return;
@@ -394,7 +503,7 @@ async function runNaturalLanguageQuery(action = "query") {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question, debate_id: activeDebateId, context_node_ids: contextNodes,
-        previous_node_ids: previousNodes, history, action }),
+        previous_node_ids: previousNodes, history, action, ...aiSettings }),
     });
     const data = await r.json();
     if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Question failed. Please try again.");
@@ -420,7 +529,7 @@ async function runNaturalLanguageQuery(action = "query") {
       updateScope();
     }
   } catch (e) {
-    appendMessage("assistant", "Question failed: " + e.message + " Your previous graph is still selected.");
+    appendMessage("assistant", "Question failed: " + e.message + " Your previous graph is still selected. You can update your key or model in AI settings.");
   } finally {
     toggleLoading(false);
     input.focus();
@@ -811,7 +920,7 @@ function toVisEdge(e) {
     dashes: dashed,
     width: e.type === "Support" || e.type === "Attack" ? 2 : 1,
     label: e.type === "Support" || e.type === "Attack" ? e.type : "",
-    arrows: e.type === "co_reference" ? "" : "to",
+    arrows: ["Support", "Attack", "co_reference"].includes(e.type) ? "" : "to",
   };
 }
 async function focusNode(nodeId) {
@@ -913,11 +1022,14 @@ function wireSetup() {
     document.getElementById("setup-status").textContent = "Export your current chat before starting another if you want to keep it.";
   });
   document.getElementById("back-chat").addEventListener("click", () => {
+    if (queryPending || !saveAISettings()) return;
     document.getElementById("welcome").hidden = true;
     document.getElementById("workspace").hidden = false;
     if (network) network.redraw();
   });
-  for (const id of ["import-welcome", "import-chat"]) document.getElementById(id).addEventListener("click", () => document.getElementById("chat-file").click());
+  for (const id of ["import-welcome", "import-chat"]) document.getElementById(id).addEventListener("click", () => {
+    if (!queryPending && saveAISettings()) document.getElementById("chat-file").click();
+  });
   document.getElementById("chat-file").addEventListener("change", importChat);
   document.getElementById("export-chat").addEventListener("click", () => {
     if (queryPending || !debateBundle) return;
@@ -937,14 +1049,14 @@ function wireSetup() {
 }
 
 async function uploadDebate() {
-  if (queryPending) return;
+  if (queryPending || !saveAISettings()) return;
   const status = document.getElementById("setup-status");
   toggleLoading(true);
   try {
     status.textContent = "Checking your JSON…";
     const argument_graph = await readJSON(document.getElementById("graph-file").files[0]);
     status.textContent = "Extracting statements then building your graph. This may take a few minutes for a large debate…";
-    const data = await apiJSON("/api/debates/upload", {argument_graph});
+    const data = await apiJSON("/api/debates/upload", {argument_graph, ...aiSettings});
     activateChat(data);
     const covered = new Set(data.bundle.statements.map(statement => statement.derivedFrom));
     const skipped = Object.keys(data.bundle.argument_graph.texts).filter(id => !covered.has(id));
@@ -987,6 +1099,7 @@ function validateChat(chat) {
 
 async function importChat(event) {
   if (queryPending || !event.target.files[0]) return;
+  if (!saveAISettings()) { event.target.value = ""; return; }
   toggleLoading(true);
   const status = document.getElementById(document.getElementById("welcome").hidden ? "chat-status" : "setup-status");
   try {

@@ -237,6 +237,23 @@ button:disabled, select:disabled { opacity:.55; cursor:wait; }
 #setup-status, #chat-status { font-size:13px; color:var(--amber); }
 #chat-status:empty, #setup-status:empty { display:none; }
 .chat-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.ai-setup { margin:26px 0; padding:20px; border:1px solid var(--line); border-radius:8px; background:#f8faf9; }
+.ai-setup h2 { margin:0; }
+.ai-setup > .hint { margin:8px 0 0; }
+.ai-fields { display:grid; grid-template-columns:1fr 2fr; gap:16px; }
+.ai-fields > div { min-width:0; }
+.ai-setup select { width:100%; padding:12px; border:1px solid var(--line); border-radius:4px; font:inherit; color:var(--text-hi); background:var(--panel); }
+.ai-setup input { background:var(--panel); }
+.ai-setup select:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+.model-help { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.model-help .hint { flex:1; margin:8px 0 0; }
+.key-input { display:flex; gap:8px; }
+.key-input input { min-width:0; flex:1; }
+.key-input button { flex:none; }
+#ai-settings-status { color:var(--rose); font-size:13px; margin:10px 0 0; }
+#ai-settings-status:empty { display:none; }
+.active-ai { margin:12px 0 0; color:var(--text-lo); font-size:12px; overflow-wrap:anywhere; }
+@media(max-width:600px) { .ai-fields { grid-template-columns:1fr; gap:0; } .ai-setup { padding:16px; } }
 @media(max-width:600px) { .welcome { padding:16px; } .welcome-card { padding:22px; } .welcome h1 { font-size:26px; } }
 
 .welcome { height:100dvh; overflow-y:auto; }

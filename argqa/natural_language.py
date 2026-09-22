@@ -546,15 +546,17 @@ class DeterministicInterpreter:
 
 
 class NaturalLanguageInterpreter:
-    """Groq is the default; deterministic parsing is an explicit offline option."""
-    def __init__(self, engine, previous_engine=None, history=None, scope="initial"):
+    """Use a request-scoped provider, or the configured server/offline interpreter."""
+    def __init__(self, engine, previous_engine=None, history=None, scope="initial", client=None):
         self.engine = engine
         self.previous_engine = previous_engine
         self.history = history
         self.scope = scope
+        self.client = client
 
     def answer(self, question):
-        if os.environ.get("ARGQA_INTERPRETER", "groq") == "deterministic":
+        if self.client is None and os.environ.get("ARGQA_INTERPRETER", "groq") == "deterministic":
             return DeterministicInterpreter(self.engine).answer(question)
-        from .llm_interpreter import GroqInterpreter
-        return GroqInterpreter(self.engine, self.previous_engine, self.history, scope=self.scope).answer(question)
+        from .llm_interpreter import LLMInterpreter
+        return LLMInterpreter(self.engine, self.previous_engine, self.history,
+                              scope=self.scope, client=self.client).answer(question)

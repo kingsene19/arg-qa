@@ -1,4 +1,4 @@
-# ArgQA
+# ReasA-QA
 
 Ask natural-language questions about debate argument graphs, inspect the evidence, and refine or undo graph queries.
 
@@ -28,7 +28,7 @@ The integrations follow the official [OpenAI Chat API](https://platform.openai.c
 
 The MCP tools cover thesis, semantics, topic, concept, triple patterns, triple evidence, triple connections, argument provenance, predicate categories, unsubstantiated claims, ungrounded concepts, cross queries, and RPGQ cross-layer queries. Invalid parameters can be corrected up to twice; ambiguity produces a clarification without changing the graph. Assitant or solver failures preserve the previous graph.
 
-Offline implementations are available only through explicit `ARGQA_INTERPRETER=deterministic` and `ARGQA_SEMANTICS_BACKEND=python` settings; no silent fallback occurs.
+Offline implementations are available only through explicit `g_INTERPRETER=deterministic` and `ARGQA_SEMANTICS_BACKEND=python` settings; no silent fallback occurs.
 
 Direct API clients may omit provider settings to use the server configuration. Set `ARGQA_INTERPRETER` to `groq` (default), `openai`, `anthropic`, or `openrouter` with the corresponding `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `OPENROUTER_API_KEY`. Optional `<PROVIDER>_QUERY_MODEL` and `<PROVIDER>_EXTRACTION_MODEL` variables override server defaults. Explicit request credentials always take precedence and are never replaced with a server key.
 

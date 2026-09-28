@@ -278,10 +278,20 @@ function updateScope() {
   document.getElementById("undo-graph").disabled = queryPending || !graphHistory.previous();
 }
 
+function formatGraphCounts(graph) {
+  const counts = [
+    [graph.nodes.length, "node"],
+    [graph.edges.filter(edge => edge.type === "Attack").length, "attack"],
+    [graph.edges.filter(edge => edge.type === "Support").length, "support"],
+    [graph.nodes.filter(node => node.layer === "triple").length, "statement"],
+  ];
+  return counts.map(([count, name]) => `${count} ${name}${count === 1 ? "" : "s"}`).join(" · ");
+}
+
 function showGraphSnapshot(graph, label) {
   displayedGraph = {graph: structuredClone(graph), label};
   document.getElementById("node-detail").hidden = true;
-  document.getElementById("graph-state").textContent = `${label} · ${graph.nodes.length} nodes`;
+  document.getElementById("graph-state").textContent = `${label} · ${formatGraphCounts(graph)}`;
   renderGraph(graph, { fit: true });
 }
 
@@ -305,8 +315,8 @@ function appendMessage(role, text, data = null, validateOnly = false) {
     const number = validateOnly ? responseCount + 1 : ++responseCount;
     const view = document.createElement("button");
     view.className = "view-graph";
-    view.textContent = `View graph · ${snapshot.nodes.length} nodes`;
-    view.setAttribute("aria-label", `View graph for response ${number}`);
+    view.textContent = `View graph · ${formatGraphCounts(snapshot)}`;
+    view.setAttribute("aria-label", `View graph for response ${number} · ${formatGraphCounts(snapshot)}`);
     view.addEventListener("click", () => showGraphSnapshot(snapshot, `Response ${number}`));
     item.appendChild(view);
     const resume = document.createElement("button");

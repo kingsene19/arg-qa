@@ -292,7 +292,7 @@ function showGraphSnapshot(graph, label) {
   displayedGraph = {graph: structuredClone(graph), label};
   document.getElementById("node-detail").hidden = true;
   document.getElementById("graph-state").textContent = `${label} · ${formatGraphCounts(graph)}`;
-  renderGraph(graph, { fit: true });
+  renderGraph(graph, { initialView: true });
 }
 
 function appendMessage(role, text, data = null, validateOnly = false) {
@@ -849,9 +849,9 @@ function renderGraph(graphData, opts = {}) {
     physics: levels ? false : {
       solver: "forceAtlas2Based",
       forceAtlas2Based: { gravitationalConstant: -60, springLength: 120, springConstant: 0.06 },
-      stabilization: { iterations: 150 },
+      stabilization: { iterations: 150, fit: false },
     },
-    interaction: { hover: true, tooltipDelay: 120 },
+    interaction: { hover: true, tooltipDelay: 120, zoomView: true },
     nodes: {
       shape: "box",
       shapeProperties: { borderRadius: 3 },
@@ -873,13 +873,25 @@ function renderGraph(graphData, opts = {}) {
     if (params.nodes.length > 0) focusNode(params.nodes[0]);
   });
 
-  if (opts.fit) {
-    network.once("stabilizationIterationsDone", () => network.fit({ animation: { duration: 400 } }));
+  const renderedNetwork = network;
+  let userAdjustedView = false;
+  renderedNetwork.on("zoom", () => { userAdjustedView = true; });
+  renderedNetwork.on("dragStart", () => { userAdjustedView = true; });
+  const setInitialView = () => {
+    if (network !== renderedNetwork || userAdjustedView || !graphData.nodes.length) return;
+    const thesisId = debateBundle?.argument_graph?.thesis_id;
+    const anchor = graphData.nodes.find(node => node.id === thesisId)
+      || graphData.nodes.find(node => node.layer === "argument")
+      || graphData.nodes[0];
+    renderedNetwork.focus(anchor.id, { scale: 1.1, locked: false, animation: false });
+  };
+  if (opts.initialView) {
+    renderedNetwork.once("stabilizationIterationsDone", setInitialView);
   }
   requestAnimationFrame(() => {
-    if (!network) return;
-    network.redraw();
-    if (opts.fit) network.fit({ animation: false });
+    if (network !== renderedNetwork) return;
+    renderedNetwork.redraw();
+    if (opts.initialView) setInitialView();
   });
 }
 

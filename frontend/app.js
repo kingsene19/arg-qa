@@ -279,13 +279,23 @@ function updateScope() {
 }
 
 function formatGraphCounts(graph) {
+  const formatCount = (count, name) => `${count} ${name}${count === 1 ? "" : "s"}`;
+  const nodeTypes = [
+    ["argument", "argument"],
+    ["triple", "statement"],
+    ["entity", "entity"],
+  ].map(([layer, name]) => {
+    const count = graph.nodes.filter(node => node.layer === layer).length;
+    return name === "entity" ? `${count} ${count === 1 ? "entity" : "entities"}` : formatCount(count, name);
+  });
   const counts = [
-    [graph.nodes.length, "node"],
     [graph.edges.filter(edge => edge.type === "Attack").length, "attack"],
     [graph.edges.filter(edge => edge.type === "Support").length, "support"],
-    [graph.nodes.filter(node => node.layer === "triple").length, "statement"],
   ];
-  return counts.map(([count, name]) => `${count} ${name}${count === 1 ? "" : "s"}`).join(" · ");
+  return [
+    `${formatCount(graph.nodes.length, "node")} (${nodeTypes.join(", ")})`,
+    ...counts.map(([count, name]) => formatCount(count, name)),
+  ].join(" · ");
 }
 
 function showGraphSnapshot(graph, label) {
